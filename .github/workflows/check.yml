@@ -23,6 +23,9 @@ jobs:
           python-version: "3.12"
       - name: Repo gate
         run: python3 scripts/check_repo.py
+      - name: Build extension preview page and package
+        working-directory: extension
+        run: python3 scripts/build_site.py
       - name: Extension page contract
         working-directory: extension
         run: python3 scripts/check_page_contract.py
