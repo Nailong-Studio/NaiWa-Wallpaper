@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""奶蛙壁纸（NaiWa Wallpaper）仓库门禁：壁纸软件仓只放壁纸软件。
+
+用法：python3 scripts/check_repo.py
+检查：目录结构、旧素材库残留、版本号、扩展 / 桌面端子项目、落地页链接、无外部 CDN。
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+class Report:
+    def __init__(self) -> None:
+        self.sections: list[tuple[str, list[str]]] = []
+
+    def section(self, name: str):
+        problems: list[str] = []
+        self.sections.append((name, problems))
+        return problems
+
+    def failed(self) -> bool:
+        return any(p for _, p in self.sections)
+
+    def render(self) -> None:
+        for name, problems in self.sections:
+            if problems:
+                print(f"FAIL {name}")
+                for p in problems:
+                    print(f"  - {p}")
+            else:
+                print(f"OK   {name}")
+
+
+def fail(problems: list[str], cond: bool, msg: str) -> None:
+    if not cond:
+        problems.append(msg)
+
+
+def main() -> int:
+    rep = Report()
+    p = rep.section("structure")
+    required = [
+        "VERSION", "CHANGELOG.md", "README.md", "README.zh-CN.md", "LICENSE",
+        "CONTRIBUTING.md", "SECURITY.md", "scripts/check_repo.py",
+        "desktop/VERSION", "desktop/CHANGELOG.md", "desktop/src/NaiWaWallpaper.csproj",
+        "desktop/README.md",
+        "extension/manifest.json", "extension/newtab.html", "extension/wallpapers/list.json",
+        "extension/scripts/build_site.py", "extension/scripts/check_page_contract.py",
+        "site/index.html",
+        ".github/workflows/check.yml", ".github/workflows/landing.yml", ".github/workflows/extension.yml",
+    ]
+    for f in required:
+        fail(p, (ROOT / f).exists(), f"missing {f}")
+
+    p = rep.section("asset warehouse fully moved out")
+    legacy = ["classic", "thumbs", "art", "emotes", "poses", "poses-wall", "pet", "hd", "4k",
+              "mobile", "frames", "videos", "fan-videos", "audio", "laugh-gallery",
+              "assets.json", "index.html", "collection.html", "history.html", "today.html",
+              "zones.html", "take.html", "404.html"]
+    for f in legacy:
+        fail(p, not (ROOT / f).exists(), f"legacy asset-warehouse path still present: {f}")
+
+    p = rep.section("versions")
+    ver = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    fail(p, bool(re.fullmatch(r"v\d+\.\d+\.\d+", ver)), f"bad VERSION {ver!r}")
+    cl = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    fail(p, f"## {ver}" in cl, f"CHANGELOG missing heading ## {ver}")
+    ext_manifest = json.loads((ROOT / "extension/manifest.json").read_text(encoding="utf-8"))
+    ext_ver = ext_manifest.get("version", "")
+    fail(p, f"v{ext_ver}" in (ROOT / "extension/CHANGELOG.md").read_text(encoding="utf-8"),
+         f"extension CHANGELOG missing v{ext_ver}")
+    desk_ver = (ROOT / "desktop/VERSION").read_text(encoding="utf-8").strip()
+    fail(p, f"## {desk_ver}" in (ROOT / "desktop/CHANGELOG.md").read_text(encoding="utf-8"),
+         f"desktop CHANGELOG missing ## {desk_ver}")
+
+    p = rep.section("extension inventory")
+    wl = json.loads((ROOT / "extension/wallpapers/list.json").read_text(encoding="utf-8"))
+    fail(p, len(wl) == 205, f"expected 205 wallpapers in list.json, got {len(wl)}")
+    missing = [x["file"] for x in wl if not (ROOT / "extension" / x["file"]).is_file()]
+    fail(p, not missing, f"{len(missing)} wallpapers missing on disk, e.g. {missing[:1]}")
+    fail(p, ext_manifest.get("manifest_version") == 3, "extension manifest_version must be 3")
+
+    p = rep.section("landing page")
+    site = (ROOT / "site/index.html").read_text(encoding="utf-8")
+    for banned in ("fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"):
+        fail(p, banned not in site, f"site/index.html references {banned}")
+    for target in re.findall(r'(?:href|src)="([^"#][^"]*)"', site):
+        if target.startswith(("http://", "https://", "mailto:", "data:")):
+            continue
+        fail(p, (ROOT / "site" / target).exists(), f"site/index.html broken local link {target}")
+    fail(p, "NaiWa-Verse" in site, "site/index.html should link to NaiWa-Verse")
+
+    rep.render()
+    print("\nRESULT:", "FAIL" if rep.failed() else "PASS")
+    return 1 if rep.failed() else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

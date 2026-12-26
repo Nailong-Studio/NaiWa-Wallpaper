@@ -1,7 +1,9 @@
 __pycache__/
 *.pyc
-*.pyo
 .DS_Store
 Thumbs.db
-*.tmp
 *.log
+
+# 扩展构建产物（由 extension/scripts/build_site.py 生成）
+extension/dist/
+extension/index.html

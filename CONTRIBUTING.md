@@ -1,38 +1,25 @@
-# 素材仓共建手册 · 想当圣殿股东？看这里
+# 贡献指南 · 奶蛙壁纸
 
-本仓库是「奶蛙艺术圣殿」官网的**全部素材源**。每一件馆藏都从这里出发，走进官网的展厅。你提交的素材，就是你的功德碑。
+这个仓库只做壁纸软件：`desktop/` 桌面客户端、`extension/` 浏览器新标签扩展、`site/` 落地页。
 
-## 硬性规范（违反者被奶蛙瞪三秒）
+## 提交前
 
-1. **命名**：`分类_主题_序号` 中文命名，前缀一律「奶蛙-」。
-   - ✅ `奶蛙-弯腰大笑.png`
-   - ❌ `IMG_0001.png` / `nailoong.jpg` / `milk_frog_v3.png`
-2. **分类**：按内容放对目录——
-   - `classic/` 名画再创作（奶蛙版蒙娜丽莎，懂的都懂）
-   - `laugh-gallery/` 大笑藏馆（捧腹大笑变体，本仓灵魂所在）
-   - `emotes/` 表情（斗图圣器）
-   - `art/` 艺术场景（AI 脑洞 / 艺术图）
-   - `hd/` 高清壁纸（1920×1080 起步）
-   - `frames/` 视频帧图
-   - `videos/` 官方圣影
-3. **描述**：每件素材配**同名 `.txt`**（`奶蛙-弯腰大笑.png.txt`），写清它是谁、在干嘛、为什么好笑。参考现有 txt 的风格。
-4. **去重**：提交前在仓库搜关键词 + 像素级对照。两件一模一样的「奶蛙-弯腰大笑」会让圣殿强迫症发作。
-5. **版权**：官方奶龙素材请标注来源；AI 生成素材请在描述里注明「AI 生成」；严禁上传令牌 / 密钥 / 个人信息 / 无关图片。
+```bash
+python3 scripts/check_repo.py
+cd extension && python3 scripts/build_site.py && python3 scripts/check_page_contract.py
+# 桌面端（需要 .NET SDK，见 desktop/README.md）
+```
 
-## 提交流程
+## 改动类型
 
-1. Fork → 新分支 → 按规范加入素材 + txt
-2. 开 PR 到 `main`，描述里贴素材来源（哪个平台 / 哪次创作）
-3. 维护者审核命名、去重、描述 → 合并 → 素材正式入馆
+- **桌面端**：`desktop/src/`，Avalonia / .NET；更新 `desktop/VERSION` 与 `desktop/CHANGELOG.md`
+- **扩展**：`extension/`；改了壁纸或版本后同步 `extension/manifest.json`、`extension/CHANGELOG.md`、`extension/wallpapers/list.json`
+- **落地页**：`site/index.html`
+- **素材**：不要往本仓提交新素材——全部素材与来源登记请到 [NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)
 
-## 视频
+## 规矩
 
-`videos/` 下的视频需与官网影音厅叙事对应，提供同名 txt 说明内容与时长。
-
-## 行为准则
-
-参与即代表同意 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)：对所有人友善、尊重版权、不灌水、不搬运无关内容。
-
----
-
-**散会之前再说一句**：这里不收"我感觉这张挺有意思"但讲不出故事的图——圣殿要的是有名字、有叙事、有笑点的奶蛙。你对得起它，它就对得起你的功德。
+- 不引入统计、遥测、账号系统与云端依赖；壁纸软件保持离线可用。
+- 不提交令牌 / 密钥 / 个人隐私。
+- 提 PR 说清改了什么、为什么改，附上本地校验结果。
+- 参与即同意 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。

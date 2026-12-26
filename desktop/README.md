@@ -110,7 +110,7 @@ dotnet publish src/NaiWaWallpaper.csproj -c Release -r linux-x64 --self-containe
 
 ## 素材与许可
 
-程序代码 MIT。205 张壁纸来自 `Nailong-Studio/NaiWa-Wallpaper` 素材仓，逐件来源和许可见该仓同名 `.txt` 记录。奶蛙是二创角色，原角色权利归其权利人。
+程序代码 MIT。205 张壁纸来自 `Nailong-Studio/NaiWa-Verse` 奶蛙宇宙，逐件来源和许可见该仓同名 `.txt` 记录。奶蛙是二创角色，原角色权利归其权利人。
 
 ## 说明
 
@@ -121,4 +121,4 @@ dotnet publish src/NaiWaWallpaper.csproj -c Release -r linux-x64 --self-containe
 
 ## 给五个奶蛙项目点 Star
 
-如果奶蛙桌面帮你省了找壁纸的时间，去 GitHub 给五个项目各点一颗 Star：[素材仓库](https://github.com/Nailong-Studio/NaiWa-Wallpaper)、[艺术圣殿](https://github.com/Nailong-Studio/NaiLoong-Universe)、[新标签页扩展](https://github.com/Nailong-Studio/NaiWa-NewTab)、[像素游戏](https://github.com/Nailong-Studio/naiwa)、[像素表情技能](https://github.com/Nailong-Studio/naiwa-pixel-stickers)。桌面端源码也在素材仓库的 `desktop/` 目录。
+如果奶蛙桌面帮你省了找壁纸的时间，去 GitHub 给几个项目各点一颗 Star：[奶蛙宇宙](https://github.com/Nailong-Studio/NaiWa-Verse)、[奶蛙壁纸](https://github.com/Nailong-Studio/NaiWa-Wallpaper)、[像素游戏](https://github.com/Nailong-Studio/naiwa)、[像素表情技能](https://github.com/Nailong-Studio/naiwa-pixel-stickers)。

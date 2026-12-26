@@ -1,0 +1,37 @@
+name: Deploy Extension Preview to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'extension/**'
+      - '.github/workflows/extension.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cf-pages-wallpaper-ext
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build preview page and package
+        working-directory: extension
+        run: python3 scripts/build_site.py
+      - name: Verify page contract and package integrity
+        working-directory: extension
+        run: python3 scripts/check_page_contract.py
+      - name: Publish extension preview to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy extension --project-name=naiwa-wallpaper --branch=main --commit-dirty=true
