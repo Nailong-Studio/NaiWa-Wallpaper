@@ -1,5 +1,15 @@
 # 变更日志 · 奶蛙壁纸 · NaiWa Wallpaper
 
+## v1.1.0（2026-12-28）· 产品落地页重做 + 独立下载页
+
+- **落地页重做（`site/index.html` + `site/assets/`）**：从纯文字双卡升级为产品向站点——奶蛙视觉系统（官方头像 / 自托管字体 / 3D 星海 / 奶蛙黄高亮），首屏直接展示浏览器插件在 Chrome 新标签页里的运行截图、插件启用状态条与桌面壁纸入口；新增 205 张 / 2 种形态 / 0 请求 / MIT 数据条。
+- **浏览器插件区**：Chrome 风格浏览器框内嵌**真实插件在线预览 iframe**（`naiwa-wallpaper.pages.dev`，桌面端可交互：齿轮设置 / 收藏 / 换一张），手机端回退到真实截图 + 在线预览入口；附 4 条功能说明与设置面板实拍（`ext-settings.webp`）。
+- **桌面客户端区**：用真实壁纸（樱花都市）与客户端界面合成桌面运行场景（桌面图标、任务栏、实时时钟、应用窗口与「正在使用」角标），配功能卡、Windows / Linux 直接下载按钮与平台说明；窄屏追加界面原图。
+- **内置壁纸墙**：18 张精选预览（`wallpapers.json` + WebP 缩略/大图，共 1.4 MB），按 5 类筛选，点击打开灯箱大图，支持 ←/→ 翻页、Esc 关闭；说明完整 205 张在包内。
+- **独立下载页（`site/download.html`）**：浏览器插件 zip（v1.7.6 · 21.0 MB）、Windows x64（58.9 MB）、Linux x64（57.2 MB）、源码包（21.3 MB）四个具体文件；每个文件有直链、文件名、字节数、SHA-256 与一键复制、安装步骤、Linux 后端说明、FAQ 与校验值总表；插件 SHA-256 与构建出的 zip 严格一致（`check_page_contract.py` 跨页校验）。
+- **插件预览修复**：`extension/scripts/build_site.py` 为预览页注入 iframe 专用的 `focus()` 保护，避免被落地页以跨域 iframe 嵌入时 Chrome 因自动聚焦搜索框在控制台报错；真实扩展与 zip 内容不变（SHA 仍为 `3544e5d1…`）。
+- **其它**：新增 404 页、PWA manifest、robots、sitemap、`_headers` 缓存策略；`scripts/check_repo.py` 升级为检查全部站点页面、本地链接、18 张壁纸资产、三个桌面包与插件下载直链、SHA 列表；所有 CSS / 字体 / JS / 图片均自托管，无外部 CDN。
+
 ## v1.0.1（2026-12-27）· 落地页切到 naiwawallpaper 域名
 
 - 落地页 Cloudflare Pages 项目由 `nailoong-wallpaper` 换为 `naiwawallpaper`，新域名 **https://naiwawallpaper.pages.dev/**（工作流自动建项目并部署）；README 与落地页里的宇宙链接同步改为 `naiwa-verse.pages.dev`。

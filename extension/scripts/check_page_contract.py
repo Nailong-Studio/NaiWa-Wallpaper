@@ -14,6 +14,7 @@ Exit code 0 only when every check passes.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -160,6 +161,14 @@ if zip_paths:
                     "packaged wallpaper files must exist")
             require(all(not item.get("thumb") or item["thumb"] in names for item in packaged_items),
                     "packaged thumbnails must exist")
+
+# --- landing download page digest agreement -------------------------------
+if zip_paths:
+    digest = hashlib.sha256(zip_paths[0].read_bytes()).hexdigest()
+    landing_download = ROOT.parent / "site" / "download.html"
+    if landing_download.exists():
+        require(digest in read(landing_download),
+                "site/download.html extension SHA-256 does not match the built package")
 
 if problems:
     for problem in problems:

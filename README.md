@@ -19,15 +19,17 @@ This repository is **only the wallpaper software**. All 408 source assets, the o
 | --- | --- | --- | --- |
 | **Desktop client** | `desktop/` | v0.0.3 | Windows 10/11 & Linux; 205 bundled wallpapers, filters, set-as-wallpaper, favourites, shuffle, timed rotation |
 | **New-tab extension** | `extension/` | v1.7.6 | Chrome/Edge Manifest V3; clock, greeting, search box, 205 bundled wallpapers |
-| **Landing page** | `site/` | — | Deployed to Cloudflare Pages project `naiwawallpaper` |
+| **Product site + download page** | `site/` | v1.1.0 | Live browser-extension preview, desktop-in-use scene, 18-wallpaper lightbox wall, and a dedicated `download.html` with four direct files, install steps and SHA-256; Cloudflare Pages `naiwawallpaper` |
 
 > The former `NaiWa-NewTab` repository is now `extension/` in this repo. The old asset-warehouse site and `assets.json` live in `NaiWa-Verse`.
 
 ## Download
 
-- Desktop: [desktop-v0.0.3 Release](https://github.com/Nailong-Studio/NaiWa-Wallpaper/releases/tag/desktop-v0.0.3)
-- Extension: [live preview](https://naiwa-wallpaper.pages.dev/) · [offline zip](https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.6.zip)
-- All 408 assets & provenance: [NaiWa-Verse](https://naiwa-verse.pages.dev/)
+- **Download page (recommended)**: <https://naiwawallpaper.pages.dev/download> — extension zip, Windows x64, Linux x64 and source zip with direct links, sizes, SHA-256 and install steps.
+- Product site: <https://naiwawallpaper.pages.dev/> — live browser preview, desktop-in-use scene and wallpaper wall.
+- Desktop release: [desktop-v0.0.3](https://github.com/Nailong-Studio/NaiWa-Wallpaper/releases/tag/desktop-v0.0.3)
+- Extension: [live preview](https://naiwa-wallpaper.pages.dev/) · [offline zip v1.7.6](https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.6.zip)
+- All assets & provenance: [NaiWa-Verse](https://naiwa-verse.pages.dev/)
 
 ## Verify / build locally
 

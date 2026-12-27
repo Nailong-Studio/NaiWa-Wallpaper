@@ -19,15 +19,17 @@
 | --- | --- | --- | --- |
 | **桌面客户端** | `desktop/` | v0.0.3 | Windows 10/11 与 Linux；内置 205 张壁纸，按横屏 / 竖屏 / 方形 / 4K / 姿势分类，一键设为桌面壁纸、收藏、随机、定时轮换 |
 | **新标签页扩展** | `extension/` | v1.7.6 | Chrome / Edge Manifest V3；把新标签页换成奶蛙每日精选壁纸，大时钟、问候语、搜索框；不读页面、不注入脚本 |
-| **落地页** | `site/` | — | 部署到 Cloudflare Pages 项目 `naiwawallpaper` |
+| **产品站 + 下载页** | `site/` | v1.1.0 | 浏览器插件 / 桌面端运行实拍、205 张内置壁纸预览墙（18 张灯箱样例）、独立 `download.html`（四个直接下载文件 + 安装步骤 + SHA-256）；部署到 Cloudflare Pages `naiwawallpaper` |
 
 > 原 `NaiWa-NewTab` 仓库已并入本仓 `extension/` 目录；原素材库房网站与 `assets.json` 已迁往 `NaiWa-Verse`。
 
 ## 下载
 
-- 桌面端：[desktop-v0.0.3 Release](https://github.com/Nailong-Studio/NaiWa-Wallpaper/releases/tag/desktop-v0.0.3)（Windows / Linux 便携包）
-- 浏览器扩展：[在线预览](https://naiwa-wallpaper.pages.dev/) · [离线安装包](https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.6.zip)
-- 全部 408 件素材与出处：[奶蛙宇宙 NaiWa-Verse](https://naiwa-verse.pages.dev/)
+- **下载页（推荐）**：<https://naiwawallpaper.pages.dev/download> —— 插件 zip、Windows x64、Linux x64、源码包四个文件的直链、大小、SHA-256 与安装步骤。
+- 产品首页：<https://naiwawallpaper.pages.dev/>（浏览器插件实拍 / 在线预览、桌面端运行场景、壁纸墙）
+- 桌面端：[desktop-v0.0.3 Release](https://github.com/Nailong-Studio/NaiWa-Wallpaper/releases/tag/desktop-v0.0.3)（Windows 58.9 MB / Linux 57.2 MB 便携包）
+- 浏览器扩展：[在线预览](https://naiwa-wallpaper.pages.dev/) · [离线安装包 v1.7.6 zip](https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.6.zip)（21.0 MB）
+- 全部素材与出处：[奶蛙宇宙 NaiWa-Verse](https://naiwa-verse.pages.dev/)
 
 ## 仓库结构
 
@@ -38,7 +40,10 @@
 │   ├── wallpapers/   ← 205 张 WebP + list.json
 │   ├── scripts/build_site.py  ← 生成预览页与离线安装 zip（dist/）
 │   └── scripts/check_page_contract.py ← 扩展页面与安装包门禁
-├── site/             ← 落地页（Cloudflare Pages: naiwawallpaper）
+├── site/             ← 产品站 + 下载页（Cloudflare Pages: naiwawallpaper）
+│   ├── index.html    ← 首屏浏览器实拍、插件在线预览、桌面场景、18 张壁纸灯箱
+│   ├── download.html ← 4 个具体文件下载 / 安装步骤 / SHA-256 / FAQ
+│   └── assets/       ← 字体、截图、壁纸缩略/大图、CSS/JS、官方 Logo
 ├── scripts/check_repo.py ← 仓库门禁
 ├── VERSION  CHANGELOG.md
 └── README.md  README.zh-CN.md  CONTRIBUTING.md  SECURITY.md  LICENSE

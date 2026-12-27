@@ -85,15 +85,56 @@ def main() -> int:
     fail(p, not missing, f"{len(missing)} wallpapers missing on disk, e.g. {missing[:1]}")
     fail(p, ext_manifest.get("manifest_version") == 3, "extension manifest_version must be 3")
 
-    p = rep.section("landing page")
-    site = (ROOT / "site/index.html").read_text(encoding="utf-8")
-    for banned in ("fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com"):
-        fail(p, banned not in site, f"site/index.html references {banned}")
-    for target in re.findall(r'(?:href|src)="([^"#][^"]*)"', site):
-        if target.startswith(("http://", "https://", "mailto:", "data:")):
-            continue
-        fail(p, (ROOT / "site" / target).exists(), f"site/index.html broken local link {target}")
-    fail(p, "NaiWa-Verse" in site, "site/index.html should link to NaiWa-Verse")
+    p = rep.section("landing page & download page")
+    site_dir = ROOT / "site"
+    for f in ["index.html", "download.html", "404.html", "manifest.webmanifest", "robots.txt", "sitemap.xml",
+              "assets/css/site.css", "assets/js/site.js", "assets/js/stars.js", "assets/wallpapers.json",
+              "assets/ext-newtab.webp", "assets/ext-settings.webp", "assets/desktop-preview.webp",
+              "assets/desktop-bg.webp", "assets/mf-logo.webp"]:
+        fail(p, (site_dir / f).is_file(), f"missing site/{f}")
+
+    banned = ("fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com")
+    pages = sorted(site_dir.glob("*.html"))
+    for page in pages:
+        html = page.read_text(encoding="utf-8")
+        for b in banned:
+            fail(p, b not in html, f"site/{page.name} references {b}")
+        for target in re.findall(r'(?:href|src)="([^"]+)"', html):
+            if target.startswith(("http://", "https://", "mailto:", "data:", "#", "javascript:")):
+                continue
+            clean = target.split("#", 1)[0].split("?", 1)[0]
+            if clean:
+                fail(p, (site_dir / clean).exists(), f"site/{page.name} broken local link {target}")
+
+    index = (site_dir / "index.html").read_text(encoding="utf-8")
+    download = (site_dir / "download.html").read_text(encoding="utf-8")
+    fail(p, "download.html" in index, "site/index.html should link to download.html")
+    fail(p, ("naiwa-verse.pages.dev" in index or "NaiWa-Verse" in index), "site/index.html should link to NaiWa-Verse")
+    fail(p, "chrome" in index.lower() and "edge" in index.lower(), "site/index.html should name Chrome / Edge")
+    fail(p, "assets/ext-newtab.webp" in index, "site/index.html should show the real extension screenshot")
+    fail(p, "assets/desktop-preview.webp" in index, "site/index.html should show the real desktop screenshot")
+
+    ext_ver = ext_manifest.get("version", "")
+    desk_num = desk_ver.lstrip("v")
+    desk_tag = f"desktop-{desk_ver}" if desk_ver.startswith("v") else f"desktop-v{desk_ver}"
+    for needle in [
+        f"naiwa-wallpaper-v{ext_ver}.zip",
+        f"{desk_tag}/NaiWaWallpaper-{desk_num}-win-x64.zip",
+        f"{desk_tag}/NaiWaWallpaper-{desk_num}-linux-x64.zip",
+        f"{desk_tag}/NaiWaWallpaper-{desk_num}-source.zip",
+        "SHA-256", "chrome://extensions", "edge://extensions", "设为桌面壁纸",
+    ]:
+        fail(p, needle in download, f"site/download.html missing {needle!r}")
+    shas = re.findall(r"\b[0-9a-f]{64}\b", download)
+    fail(p, len(shas) >= 4, f"site/download.html should list at least 4 SHA-256 digests, got {len(shas)}")
+
+    wall_json = json.loads((site_dir / "assets/wallpapers.json").read_text(encoding="utf-8"))
+    fail(p, len(wall_json) == 18, f"site wallpapers.json expected 18 preview items, got {len(wall_json)}")
+    for item in wall_json:
+        for field in ("thumb", "full"):
+            fail(p, (site_dir / item[field]).is_file(), f"site wallpaper asset missing: {item[field]}")
+    for c in ("desktop", "vertical", "square", "4k", "poses"):
+        fail(p, any(x.get("cat") == c for x in wall_json), f"site wallpapers.json missing category {c}")
 
     rep.render()
     print("\nRESULT:", "FAIL" if rep.failed() else "PASS")

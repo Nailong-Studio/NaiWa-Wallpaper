@@ -1,0 +1,8 @@
+/assets/*
+  Cache-Control: public, max-age=604800
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/icons/*
+  Cache-Control: public, max-age=604800
+/download
+  Cache-Control: public, max-age=0, must-revalidate

@@ -27,6 +27,21 @@ box-shadow:0 8px 24px rgba(0,0,0,.45)">⤓ 下载扩展 v%s · 离线安装</a>
 
 newtab = (ROOT / 'newtab.html').read_text(encoding='utf-8')
 
+# Preview-only: when this page is embedded in the landing page's browser
+# showcase iframe (cross-origin), Chrome refuses programmatic autofocus and
+# logs a console error. Disable HTMLElement.focus() inside iframes only; real
+# new tabs and human clicks are unaffected, and the extension ZIP is untouched.
+IFRAME_FOCUS_GUARD = (
+    '<script>/* preview-only: skip programmatic focus inside a cross-origin iframe */'
+    'if(window.top!==window.self){HTMLElement.prototype.focus=function(){};}'
+    '</script>\n  '
+)
+newtab = newtab.replace(
+    '  <script src="js/storage.js"></script>',
+    '  ' + IFRAME_FOCUS_GUARD + '<script src="js/storage.js"></script>',
+    1,
+)
+
 # The download banner is a preview-only affordance. It must not cover the
 # settings panel footer (shortcut hints, version), so it hides whenever the
 # panel is open and shifts out of the way on narrow screens.
