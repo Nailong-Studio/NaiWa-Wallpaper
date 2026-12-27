@@ -348,7 +348,7 @@ html.motion-off .tilt{transform:none!important}
 .steps{list-style:none;display:grid;gap:12px;counter-reset:st}
 .steps li{counter-increment:st;position:relative;padding-left:36px;font-size:12.5px;line-height:1.9;color:#afa695}
 .steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;border:1px solid rgba(255,216,61,.45);color:var(--yellow);font-size:10.5px;display:flex;align-items:center;justify-content:center;font-weight:600;line-height:1}
-.steps code,.inline-code{font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.07);border:1px solid rgba(239,231,212,.1);border-radius:5px;padding:1px 5px;color:#ffe08a;word-break:break-all}
+.steps code,.inline-code{font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.07);border:1px solid rgba(239,231,212,.1);border-radius:5px;padding:1px 5px;color:#ffe08a;word-break:normal;overflow-wrap:anywhere}
 .art-side .tip{margin-top:15px;padding:11px 12px;border:1px dashed rgba(255,216,61,.3);border-radius:10px;font-size:11px;line-height:1.8;color:#b9ae99}
 .art-side .tip b{color:#ffe08a;font-weight:500}
 .dl-subgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
