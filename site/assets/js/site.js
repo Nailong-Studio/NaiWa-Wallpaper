@@ -84,7 +84,7 @@
 
   /* 桌面场景任务栏时钟 */
   function initDeskClock(){
-    const el = $('.task-clock'); if(!el) return;
+    const el = $('.tclock'); if(!el) return;
     const days = ['周日','周一','周二','周三','周四','周五','周六'];
     function upd(){
       const d = new Date();
