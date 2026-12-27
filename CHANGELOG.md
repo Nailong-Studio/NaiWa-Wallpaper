@@ -1,5 +1,10 @@
 # 变更日志 · 奶蛙壁纸 · NaiWa Wallpaper
 
+## v1.0.1（2026-12-27）· 落地页切到 naiwawallpaper 域名
+
+- 落地页 Cloudflare Pages 项目由 `nailoong-wallpaper` 换为 `naiwawallpaper`，新域名 **https://naiwawallpaper.pages.dev/**（工作流自动建项目并部署）；README 与落地页里的宇宙链接同步改为 `naiwa-verse.pages.dev`。
+- 扩展预览域名 `naiwa-wallpaper.pages.dev` 不变。
+
 ## v1.0.0（2026-12-27）· 重构为壁纸软件仓
 
 - **仓库定位收窄**：本仓只保留壁纸软件（`desktop/` + `extension/` + `site/`）。408 件素材、素材库房站、`assets.json` 与前世今生等全部迁往 [NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)。

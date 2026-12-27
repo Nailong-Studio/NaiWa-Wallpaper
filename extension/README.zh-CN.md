@@ -11,7 +11,7 @@
 
 把浏览器新标签页改造成每日壁纸：大时钟、问候语、聚合搜索，一键收藏与下载。默认主题为内置的「奶蛙」图包，打开即显，离线可用。断网也能继续换壁纸。
 
-> 本仓库是 **NaiLoong Studio**（GitHub 组织 `Nailong-Studio`）的壁纸扩展。
+> 本仓库是 **NaiWa Studio**（GitHub 组织 `Nailong-Studio`）的壁纸扩展。
 > 素材统一由奶蛙宇宙 **[Nailong-Studio/NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)** 供货（`4k/` 与 `hd/`），
 > 中文语义命名 + 同名 `.txt` 档案。想换图或提新图，去库房办手续，不要在这里私自动工。
 
