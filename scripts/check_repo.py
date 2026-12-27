@@ -113,6 +113,11 @@ def main() -> int:
     fail(p, "chrome" in index.lower() and "edge" in index.lower(), "site/index.html should name Chrome / Edge")
     fail(p, "assets/ext-newtab.webp" in index, "site/index.html should show the real extension screenshot")
     fail(p, "assets/desktop-preview.webp" in index, "site/index.html should show the real desktop screenshot")
+    for needle in ['id="deskBg"', 'id="dsList"', 'id="navToggle"', 'id="lbDl"', 'application/ld+json']:
+        fail(p, needle in index, f"site/index.html missing interactive element {needle!r}")
+    fail(p, 'id="navToggle"' in download, "site/download.html missing mobile nav toggle")
+    fail(p, "extension/CHANGELOG.md" in download, "site/download.html should link extension changelog")
+    fail(p, "desktop/CHANGELOG.md" in download, "site/download.html should link desktop changelog")
 
     ext_ver = ext_manifest.get("version", "")
     desk_num = desk_ver.lstrip("v")

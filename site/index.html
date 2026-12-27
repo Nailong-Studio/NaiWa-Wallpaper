@@ -18,6 +18,9 @@
 <script>document.documentElement.classList.add('js');window.NV={motion:(function(){try{return localStorage.getItem('nw_motion')!=='off'}catch(e){return true}})()};</script>
 <link rel="stylesheet" href="assets/css/site.css">
 <noscript><style>.rv{opacity:1!important;transform:none!important}.live-body iframe{display:none}.live-mobile-cta{display:inline-flex}</style></noscript>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"奶蛙壁纸 · 新标签页插件","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge","softwareVersion":"1.7.6","downloadUrl":"https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.6.zip","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@type":"SoftwareApplication","name":"奶蛙壁纸 · 桌面客户端","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10/11, Linux x64","softwareVersion":"0.0.3","downloadUrl":"https://github.com/Nailong-Studio/NaiWa-Wallpaper/releases/tag/desktop-v0.0.3","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}]}
+</script>
 </head>
 <body>
 <div class="stage">
@@ -40,6 +43,7 @@
     </nav>
     <div class="top-right">
       <a class="top-verse" href="https://naiwa-verse.pages.dev/">奶蛙宇宙 ↗</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-expanded="false">☰</button>
       <a class="top-cta" href="download.html">下载 ↓</a>
     </div>
   </div>
@@ -175,6 +179,7 @@
     <div class="desk-grid">
       <div class="desk-wrap rv">
         <div class="desk-scene tilt" data-tilt="2.5">
+          <img class="desk-bg" id="deskBg" src="assets/desktop-bg.webp" alt="" aria-hidden="true">
           <div class="desk-icons" aria-hidden="true">
             <span class="dicon"><i>PC</i>此电脑</span>
             <span class="dicon"><i><img src="assets/mf-logo.webp" alt=""></i>奶蛙壁纸</span>
@@ -195,6 +200,10 @@
           </div>
         </div>
         <div class="desk-cap"><span><b>桌面运行实拍</b>：奶蛙壁纸占满桌面，左侧分类 / 搜索 / 预览，右下角一键「设为桌面壁纸」。</span><span>Windows 10/11 · Linux x64</span></div>
+        <div class="desk-switch" id="deskSwitch">
+          <div class="ds-head"><span>点一张，换桌面壁纸看看（演示预览）</span><b id="dsName">樱花都市</b></div>
+          <div class="ds-list" id="dsList" aria-label="切换预览桌面壁纸"></div>
+        </div>
         <div class="desk-mobile-shot"><img src="assets/desktop-preview.webp" alt="奶蛙壁纸桌面客户端界面原图" loading="lazy"></div>
       </div>
 
@@ -295,7 +304,7 @@
     <div class="lb-stage"><img class="lb-img" src="" alt=""></div>
     <div class="lb-foot">
       <div><b class="lb-title"></b><small class="lb-meta"></small></div>
-      <div class="note">完整 205 张都打包在插件和桌面端里 · <a href="download.html">去下载 ↓</a></div>
+      <div class="note"><a class="lb-dl" id="lbDl" href="#" download>下载这张预览图 ↓</a>· 完整 205 张都打包在插件和桌面端里 · <a href="download.html">去下载 ↓</a></div>
     </div>
   </div>
 </div>

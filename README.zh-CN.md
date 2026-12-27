@@ -19,14 +19,14 @@
 | --- | --- | --- | --- |
 | **桌面客户端** | `desktop/` | v0.0.3 | Windows 10/11 与 Linux；内置 205 张壁纸，按横屏 / 竖屏 / 方形 / 4K / 姿势分类，一键设为桌面壁纸、收藏、随机、定时轮换 |
 | **新标签页扩展** | `extension/` | v1.7.6 | Chrome / Edge Manifest V3；把新标签页换成奶蛙每日精选壁纸，大时钟、问候语、搜索框；不读页面、不注入脚本 |
-| **产品站 + 下载页** | `site/` | v1.1.0 | 浏览器插件 / 桌面端运行实拍、205 张内置壁纸预览墙（18 张灯箱样例）、独立 `download.html`（四个直接下载文件 + 安装步骤 + SHA-256）；部署到 Cloudflare Pages `naiwawallpaper` |
+| **产品站 + 下载页** | `site/` | v1.2.0 | 浏览器插件 / 桌面端运行实拍、205 张内置壁纸预览墙（18 张灯箱样例）、独立 `download.html`（四个直接下载文件 + 安装步骤 + SHA-256）；部署到 Cloudflare Pages `naiwawallpaper` |
 
 > 原 `NaiWa-NewTab` 仓库已并入本仓 `extension/` 目录；原素材库房网站与 `assets.json` 已迁往 `NaiWa-Verse`。
 
 ## 下载
 
 - **下载页（推荐）**：<https://naiwawallpaper.pages.dev/download> —— 插件 zip、Windows x64、Linux x64、源码包四个文件的直链、大小、SHA-256 与安装步骤。
-- 产品首页：<https://naiwawallpaper.pages.dev/>（浏览器插件实拍 / 在线预览、桌面端运行场景、壁纸墙）
+- 产品首页：<https://naiwawallpaper.pages.dev/>（浏览器插件实拍 / 在线预览、可切换壁纸的桌面运行场景、壁纸墙与灯箱）
 - 桌面端：[desktop-v0.0.3 Release](https://github.com/Nailong-Studio/NaiWa-Wallpaper/releases/tag/desktop-v0.0.3)（Windows 58.9 MB / Linux 57.2 MB 便携包）
 - 浏览器扩展：[在线预览](https://naiwa-wallpaper.pages.dev/) · [离线安装包 v1.7.6 zip](https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.6.zip)（21.0 MB）
 - 全部素材与出处：[奶蛙宇宙 NaiWa-Verse](https://naiwa-verse.pages.dev/)

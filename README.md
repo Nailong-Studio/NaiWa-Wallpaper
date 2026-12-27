@@ -19,7 +19,7 @@ This repository is **only the wallpaper software**. All 408 source assets, the o
 | --- | --- | --- | --- |
 | **Desktop client** | `desktop/` | v0.0.3 | Windows 10/11 & Linux; 205 bundled wallpapers, filters, set-as-wallpaper, favourites, shuffle, timed rotation |
 | **New-tab extension** | `extension/` | v1.7.6 | Chrome/Edge Manifest V3; clock, greeting, search box, 205 bundled wallpapers |
-| **Product site + download page** | `site/` | v1.1.0 | Live browser-extension preview, desktop-in-use scene, 18-wallpaper lightbox wall, and a dedicated `download.html` with four direct files, install steps and SHA-256; Cloudflare Pages `naiwawallpaper` |
+| **Product site + download page** | `site/` | v1.2.0 | Live browser-extension preview, desktop-in-use scene, 18-wallpaper lightbox wall, and a dedicated `download.html` with four direct files, install steps and SHA-256; Cloudflare Pages `naiwawallpaper` |
 
 > The former `NaiWa-NewTab` repository is now `extension/` in this repo. The old asset-warehouse site and `assets.json` live in `NaiWa-Verse`.
 

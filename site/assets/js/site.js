@@ -128,6 +128,7 @@
       $('.lb-title', lb).textContent = x.title;
       $('.lb-meta', lb).textContent = x.catName + ' · ' + x.w + ' × ' + x.h + ' · 内置壁纸包';
       $('.lb-idx', lb).textContent = (curIdx + 1) + ' / ' + curList.length;
+      const dl = $('#lbDl', lb); if(dl){ dl.href = x.full; dl.setAttribute('download', x.slug + '.webp'); }
       lb.hidden = false; document.documentElement.classList.add('nw-lb-open');
     }
     function closeLb(){ if(!lb) return; lb.hidden = true; imgClear(); document.documentElement.classList.remove('nw-lb-open'); }
@@ -137,6 +138,9 @@
       $('.lb-prev', lb).addEventListener('click', function(){ showLb(curIdx - 1); });
       $('.lb-next', lb).addEventListener('click', function(){ showLb(curIdx + 1); });
       lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+      let touchX = null;
+      lb.addEventListener('touchstart', function(e){ if(e.touches.length === 1) touchX = e.touches[0].clientX; }, {passive:true});
+      lb.addEventListener('touchend', function(e){ if(touchX === null) return; const dx = (e.changedTouches[0] ? e.changedTouches[0].clientX : touchX) - touchX; touchX = null; if(Math.abs(dx) > 45) showLb(curIdx + (dx < 0 ? 1 : -1)); }, {passive:true});
       document.addEventListener('keydown', function(e){
         if(lb.hidden) return;
         if(e.key === 'Escape'){ closeLb(); }
@@ -171,6 +175,49 @@
     });
   }
 
+  /* 移动端顶栏菜单 */
+  function initNav(){
+    const btn = document.getElementById('navToggle'); if(!btn) return;
+    const top = btn.closest('.top'); if(!top) return;
+    function closeNav(){ top.classList.remove('nav-open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '☰'; }
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      const open = top.classList.toggle('nav-open');
+      btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? '✕' : '☰';
+    });
+    $$('.nav a', top).forEach(function(a){ a.addEventListener('click', closeNav); });
+    document.addEventListener('click', function(e){ if(top.classList.contains('nav-open') && !e.target.closest('.top')) closeNav(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && top.classList.contains('nav-open')) closeNav(); });
+  }
+
+  /* 桌面场景：点缩略图切换壁纸（仅演示预览） */
+  function initDeskSwitch(){
+    const box = document.getElementById('dsList'); if(!box) return;
+    const bg = document.getElementById('deskBg'), nameEl = document.getElementById('dsName');
+    fetch('assets/wallpapers.json').then(function(r){ return r.json(); }).then(function(items){
+      const list = items.filter(function(x){ return x.cat === 'desktop'; }); if(!list.length) return;
+      box.innerHTML = list.map(function(x, i){
+        return '<button type="button" class="ds-btn' + (i === 0 ? ' on' : '') + '" data-slug="' + esc(x.slug) + '" title="' + esc(x.title) + '" aria-label="预览桌面壁纸：' + esc(x.title) + '" aria-pressed="' + (i === 0) + '"><img src="' + esc(x.thumb) + '" alt="" loading="lazy"></button>';
+      }).join('');
+      let cur = list[0].slug;
+      if(nameEl) nameEl.textContent = list[0].short;
+      $$('.ds-btn', box).forEach(function(btn){
+        btn.addEventListener('click', function(){
+          const x = list.find(function(y){ return y.slug === btn.dataset.slug; }); if(!x || x.slug === cur) return;
+          cur = x.slug;
+          $$('.ds-btn', box).forEach(function(b){ b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
+          if(nameEl) nameEl.textContent = x.short;
+          if(!bg) return;
+          bg.style.opacity = '0';
+          const tmp = new Image();
+          tmp.onload = function(){ setTimeout(function(){ bg.src = x.full; bg.style.opacity = '1'; }, 170); };
+          tmp.onerror = function(){ bg.style.opacity = '1'; };
+          tmp.src = x.full;
+        });
+      });
+    }).catch(function(){});
+  }
+
   function init(){
     document.documentElement.classList.add('js');
     if(!document.getElementById('motionBtn')){
@@ -181,7 +228,7 @@
     }
     document.documentElement.classList.toggle('motion-off', NV.motion === false);
     syncMotionBtn();
-    initReveal(); bindTilt(document); initLiveFrame(); initDeskClock(); initCopy(); initWall();
+    initNav(); initReveal(); bindTilt(document); initLiveFrame(); initDeskClock(); initDeskSwitch(); initCopy(); initWall();
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
