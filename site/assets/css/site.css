@@ -336,7 +336,7 @@ html.motion-off .tilt{transform:none!important}
 .art-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(239,231,212,.1);border:1px solid rgba(239,231,212,.1);border-radius:12px;overflow:hidden;margin:18px 0 0}
 .art-fact{background:#0c0a13;padding:11px 13px;min-width:0}
 .art-fact span{display:block;font-size:9.5px;letter-spacing:.14em;color:#7f786c;text-transform:uppercase}
-.art-fact b{display:block;font-size:12px;font-weight:500;color:#eee5d3;margin-top:4px;word-break:break-all;line-height:1.55}
+.art-fact b{display:block;font-size:12px;font-weight:500;color:#eee5d3;margin-top:4px;word-break:normal;overflow-wrap:anywhere;line-height:1.55}
 .art-fact code{font-family:var(--mono);font-size:11px;color:#ffe08a}
 .hashbox{margin-top:12px;border:1px solid rgba(239,231,212,.11);border-radius:12px;background:rgba(0,0,0,.22);padding:11px 13px}
 .hashbox .hb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
@@ -404,3 +404,48 @@ html.motion-off .tilt{transform:none!important}
   .ds-btn{width:64px}
   .lb-foot .note{text-align:left}
 }
+
+/* ---------- v1.3 细节打磨：320 顶栏 / 键盘焦点 / 对比度 / 可访问性 ---------- */
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+input:focus-visible{outline-offset:2px}
+.skip-link{position:fixed;left:12px;top:-64px;z-index:999;background:var(--yellow);color:var(--ink-on-y);padding:9px 15px;border-radius:999px;font-size:12px;font-weight:600;box-shadow:3px 3px 0 rgba(0,0,0,.4);transition:top .18s}
+.skip-link:focus{top:12px}
+html.motion-off{scroll-behavior:auto}
+.copy-btn{padding:5px 10px;font-size:10.5px}
+.tag{font-size:10.5px}
+.ext-meta{font-size:11.5px;color:#958c7c}
+.desk-note{color:#958c7d}
+.footer-in{color:#948b7c}
+.art-fact span{font-size:10px;color:#928979}
+.hashbox .hb-top span{font-size:10px;color:#928979}
+.live-bar .chip{font-size:10px}
+.wall-card .wc-meta span{font-size:10px}
+.lb-foot .note{color:#938a7b}
+.hero-badge{line-height:1.45}
+@media(max-width:360px){
+  .top .wrap{padding-left:14px;padding-right:14px}
+  .brand{gap:8px}
+  .brand img{width:32px;height:32px}
+  .brand b{font-size:15px;letter-spacing:.1em}
+  .brand i{font-size:7px;letter-spacing:.28em}
+  .top-right{gap:7px}
+  .nav-toggle{width:34px;height:34px;font-size:14px}
+  .top-cta{padding:8px 12px;font-size:11.5px}
+  .hero h1{font-size:35px}
+  .hero-badge{font-size:10px;padding-right:10px;gap:6px}
+  .hero-cta .btn{padding:12px 10px;font-size:12px}
+  .wall-filter{padding:6px 10px;font-size:11px}
+  .lb-head .crumb{font-size:9px;letter-spacing:.08em}
+}
+@media(max-width:900px){
+  .verify-row > span:last-child{justify-content:flex-start!important;margin-top:2px}
+}
+.lb-idx{white-space:nowrap}
+@media(max-width:360px){
+  .lb-head{gap:8px}
+  .lb-head .crumb{font-size:0}
+  .lb-head .crumb::before{content:"壁纸预览";font-size:10px;letter-spacing:.08em}
+  .lb-btn{width:34px;height:34px}
+}
+
+.wall-empty{grid-column:1/-1;padding:26px 20px;border:1px dashed rgba(239,231,212,.2);border-radius:14px;color:#a79e8d;font-size:13px;line-height:1.9;text-align:center}

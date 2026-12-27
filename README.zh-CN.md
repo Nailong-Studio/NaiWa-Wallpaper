@@ -19,7 +19,7 @@
 | --- | --- | --- | --- |
 | **桌面客户端** | `desktop/` | v0.0.3 | Windows 10/11 与 Linux；内置 205 张壁纸，按横屏 / 竖屏 / 方形 / 4K / 姿势分类，一键设为桌面壁纸、收藏、随机、定时轮换 |
 | **新标签页扩展** | `extension/` | v1.7.6 | Chrome / Edge Manifest V3；把新标签页换成奶蛙每日精选壁纸，大时钟、问候语、搜索框；不读页面、不注入脚本 |
-| **产品站 + 下载页** | `site/` | v1.2.0 | 浏览器插件 / 桌面端运行实拍、205 张内置壁纸预览墙（18 张灯箱样例）、独立 `download.html`（四个直接下载文件 + 安装步骤 + SHA-256）；部署到 Cloudflare Pages `naiwawallpaper` |
+| **产品站 + 下载页** | `site/` | v1.3.0 | 浏览器插件 / 桌面端运行实拍、205 张内置壁纸预览墙（18 张灯箱样例）、独立 `download.html`（四个直接下载文件 + 安装步骤 + SHA-256）；部署到 Cloudflare Pages `naiwawallpaper` |
 
 > 原 `NaiWa-NewTab` 仓库已并入本仓 `extension/` 目录；原素材库房网站与 `assets.json` 已迁往 `NaiWa-Verse`。
 

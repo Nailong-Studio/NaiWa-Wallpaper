@@ -19,6 +19,7 @@
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳到主要内容</a>
 <div class="stage">
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="nebula" aria-hidden="true"></div>
@@ -31,7 +32,7 @@
       <img src="assets/mf-logo.webp" alt="奶蛙">
       <span><b>奶蛙壁纸</b><i>NAIWA WALLPAPER</i></span>
     </a>
-    <nav class="nav" aria-label="主导航">
+    <nav class="nav" id="siteNav" aria-label="主导航">
       <a href="index.html#extension">浏览器插件</a>
       <a href="index.html#desktop">桌面客户端</a>
       <a href="index.html#wallpapers">壁纸墙</a>
@@ -39,12 +40,13 @@
     </nav>
     <div class="top-right">
       <a class="top-verse" href="https://naiwa-verse.pages.dev/">奶蛙宇宙 ↗</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-expanded="false">☰</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-controls="siteNav" aria-expanded="false">☰</button>
       <a class="top-cta" href="#extension">选包下载 ↓</a>
     </div>
   </div>
 </header>
 
+<main id="main-content">
 <section class="dl-hero">
   <div class="wrap">
     <div class="eyebrow">DOWNLOAD · 下载与安装</div>
@@ -73,9 +75,9 @@
     <div class="artifact hot rv">
       <div class="art-main">
         <div class="art-badge"><i></i>浏览器插件 · CHROME / EDGE · MANIFEST V3</div>
-        <div class="art-title">奶蛙壁纸 · 新标签页插件</div>
+        <h3 class="art-title">奶蛙壁纸 · 新标签页插件</h3>
         <div class="art-sub">v1.7.6 · Chrome / Edge · 205 张内置壁纸 · MIT</div>
-        <p class="art-desc">安装后接管浏览器的新标签页：大时钟、问候语、百度 / 必应 / Google 搜索，背景是 205 张离线奶蛙壁纸。支持收藏、下载当前壁纸、自动切换与设置抽屉；只申请 <span class="inline-code">storage</span> 权限，不读页面、不注入脚本、不统计。</p>
+        <p class="art-desc">安装后接管浏览器的新标签页：大时钟、问候语、百度 / 必应 / Google 搜索，背景是 205 张离线奶蛙壁纸。支持收藏、下载当前壁纸、自动切换与设置抽屉；权限只有本地存储（<span class="inline-code">storage</span> / <span class="inline-code">unlimitedStorage</span>）与在线来源域名，不读页面、不注入脚本、不统计。</p>
         <div class="art-actions">
           <a class="btn btn-y" href="https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.6.zip" download>下载插件 zip ↓</a>
           <a class="btn btn-g" href="https://naiwa-wallpaper.pages.dev/" target="_blank" rel="noopener">在线预览 ↗</a>
@@ -93,7 +95,7 @@
         </div>
       </div>
       <div class="art-side">
-        <div class="side-title">安装步骤（Chrome / Edge）</div>
+        <h3 class="side-title">安装步骤（Chrome / Edge）</h3>
         <ol class="steps">
           <li>点左边「下载插件 zip」，把 <code>naiwa-wallpaper-v1.7.6.zip</code> 解压到任意文件夹。压缩包根目录就是 <code>manifest.json</code>，解压后直接选那一层文件夹。</li>
           <li>Chrome 地址栏输入 <code>chrome://extensions</code>；Edge 输入 <code>edge://extensions</code>。</li>
@@ -121,7 +123,7 @@
     <div class="artifact rv">
       <div class="art-main">
         <div class="art-badge"><i></i>DESKTOP CLIENT · PORTABLE ZIP · v0.0.3</div>
-        <div class="art-title">奶蛙壁纸 · 桌面客户端</div>
+        <h3 class="art-title">奶蛙壁纸 · 桌面客户端</h3>
         <div class="art-sub">v0.0.3 · Windows 10/11 x64 · Linux x64 · 205 张内置壁纸 · MIT</div>
         <p class="art-desc">只做壁纸的本地客户端：左侧按桌面横屏 / 手机竖屏 / 方形 / 4K / 姿势筛选，支持标题与来源搜索、大图预览、收藏、随机一张、下一张和定时轮换。设为壁纸时在本地转成高质量 JPG 并调用系统接口，不上传、不统计、不登录。</p>
         <div class="art-actions">
@@ -141,7 +143,7 @@
         </div>
       </div>
       <div class="art-side">
-        <div class="side-title">运行步骤</div>
+        <h3 class="side-title">运行步骤</h3>
         <ol class="steps">
           <li><b>Windows 10/11：</b>下载 <code>NaiWaWallpaper-0.0.3-win-x64.zip</code> 解压，双击 <code>NaiWaWallpaper.exe</code>。未签名，如果 SmartScreen 提示「未知发布者」，点「更多信息 → 仍要运行」。</li>
           <li><b>Linux x64：</b>下载 <code>NaiWaWallpaper-0.0.3-linux-x64.zip</code> 解压，在终端执行 <code>chmod +x NaiWaWallpaper &amp;&amp; ./NaiWaWallpaper</code>。</li>
@@ -237,6 +239,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer class="footer">
   <div class="wrap footer-in">
@@ -261,5 +264,6 @@
 </div><!-- /stage -->
 <script src="assets/js/stars.js"></script>
 <script src="assets/js/site.js"></script>
+<script>setTimeout(function(){if(!document.documentElement.classList.contains('nw-ready'))document.documentElement.classList.remove('js');},1500);</script>
 </body>
 </html>

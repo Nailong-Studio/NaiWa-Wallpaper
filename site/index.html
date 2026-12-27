@@ -23,6 +23,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳到主要内容</a>
 <div class="stage">
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="nebula" aria-hidden="true"></div>
@@ -35,7 +36,7 @@
       <img src="assets/mf-logo.webp" alt="奶蛙">
       <span><b>奶蛙壁纸</b><i>NAIWA WALLPAPER</i></span>
     </a>
-    <nav class="nav" aria-label="主导航">
+    <nav class="nav" id="siteNav" aria-label="主导航">
       <a href="#extension">浏览器插件</a>
       <a href="#desktop">桌面客户端</a>
       <a href="#wallpapers">壁纸墙</a>
@@ -43,12 +44,13 @@
     </nav>
     <div class="top-right">
       <a class="top-verse" href="https://naiwa-verse.pages.dev/">奶蛙宇宙 ↗</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-expanded="false">☰</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-controls="siteNav" aria-expanded="false">☰</button>
       <a class="top-cta" href="download.html">下载 ↓</a>
     </div>
   </div>
 </header>
 
+<main id="main-content">
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="wrap hero-grid">
@@ -138,13 +140,13 @@
           <div class="feat"><span class="n">01</span><div><b>205 张壁纸直接打包进插件</b><span>横屏 73 / 竖屏 69 / 方形 34 / 4K 5 / 姿势 24。开屏即显，断网也能换，不靠远程图床。</span></div></div>
           <div class="feat"><span class="n">02</span><div><b>新标签页该有的都有</b><span>大时钟、问候语、百度 / 必应 / Google 搜索，还有按半小时 / 小时 / 天自动切换。</span></div></div>
           <div class="feat"><span class="n">03</span><div><b>收藏、下载、设置抽屉</b><span>喜欢的点 ♥ 收起来，点 ↓ 存成 jpg；齿轮里切来源、分类、收藏夹与自动轮换。</span></div></div>
-          <div class="feat"><span class="n">04</span><div><b>不读页面、不统计、不登录</b><span>只申请 <code class="inline-code">storage</code> 权限：不注入脚本、不看历史、不统计你开了多少次新标签页。</span></div></div>
+          <div class="feat"><span class="n">04</span><div><b>不读页面、不统计、不登录</b><span>只申请本地存储（<code class="inline-code">storage</code> / <code class="inline-code">unlimitedStorage</code>）与在线来源域名；奶蛙主题全部本地读取，不注入脚本、不看历史、不统计新标签页。</span></div></div>
         </div>
         <div class="ext-cta">
           <a class="btn btn-y" href="download.html#extension">下载浏览器插件 zip ↓</a>
           <a class="btn btn-g" href="#wallpapers">先看内置壁纸 ↓</a>
         </div>
-        <div class="ext-meta"><b>v1.7.6</b> · Manifest V3 · Chrome / Edge · zip 21.0 MB · 离线安装，无需商店账号。<br>装好后新开标签页就是奶蛙；不想要时在扩展页点一下移除即可。</div>
+        <div class="ext-meta"><b>v1.7.6</b> · Manifest V3 · Chrome / Edge · zip 21.0 MB · 离线安装，无需商店账号。<br>权限只有本地存储与在线来源域名（Bing / Picsum）；不读网页、不注入脚本、不统计标签页。</div>
       </div>
     </div>
 
@@ -159,7 +161,7 @@
           <li><b>自动切换</b>：按半小时 / 小时 / 天轮换，打开新标签页时生效</li>
           <li><b>快捷键</b>：<span class="inline-code">空格</span> 或双击空白换一张 · <span class="inline-code">F</span> 收藏 · <span class="inline-code">D</span> 下载 · <span class="inline-code">S</span> 设置</li>
         </ul>
-        <div class="foot">不读页面内容 · 不注入脚本 · 不统计新标签页次数 · 仅使用本地存储</div>
+        <div class="foot">不读页面内容 · 不注入脚本 · 不统计新标签页次数 · 奶蛙壁纸仅本地读取</div>
       </div>
     </div>
   </div>
@@ -179,14 +181,14 @@
     <div class="desk-grid">
       <div class="desk-wrap rv">
         <div class="desk-scene tilt" data-tilt="2.5">
-          <img class="desk-bg" id="deskBg" src="assets/desktop-bg.webp" alt="" aria-hidden="true">
+          <img class="desk-bg" id="deskBg" src="assets/desktop-bg.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <div class="desk-icons" aria-hidden="true">
             <span class="dicon"><i>PC</i>此电脑</span>
             <span class="dicon"><i><img src="assets/mf-logo.webp" alt=""></i>奶蛙壁纸</span>
             <span class="dicon"><i>V</i>奶蛙宇宙</span>
             <span class="dicon"><i>♪</i>音乐</span>
           </div>
-          <div class="desk-badge"><i></i>桌面客户端 · 正在使用</div>
+          <div class="desk-badge"><i></i>桌面客户端 · 运行效果</div>
           <div class="desk-win">
             <div class="desk-win-bar"><img src="assets/mf-logo.webp" alt=""><span>奶蛙壁纸 · 本地壁纸客户端</span><span class="wdots" aria-hidden="true"><span>—</span><span>□</span><span>×</span></span></div>
             <img class="app" src="assets/desktop-preview.webp" alt="奶蛙壁纸桌面客户端界面：奶油色壁纸库、205 张分类、预览和设为桌面壁纸按钮" loading="lazy">
@@ -199,7 +201,7 @@
             <span class="tclock"></span>
           </div>
         </div>
-        <div class="desk-cap"><span><b>桌面运行实拍</b>：奶蛙壁纸占满桌面，左侧分类 / 搜索 / 预览，右下角一键「设为桌面壁纸」。</span><span>Windows 10/11 · Linux x64</span></div>
+        <div class="desk-cap"><span><b>桌面场景示意</b>：真实「樱花都市」壁纸 + 客户端实拍界面合成；左侧分类 / 搜索 / 预览，右侧一键「设为桌面壁纸」。</span><span>Windows 10/11 · Linux x64</span></div>
         <div class="desk-switch" id="deskSwitch">
           <div class="ds-head"><span>点一张，换桌面壁纸看看（演示预览）</span><b id="dsName">樱花都市</b></div>
           <div class="ds-list" id="dsList" aria-label="切换预览桌面壁纸"></div>
@@ -237,7 +239,7 @@
     </div>
     <div class="wall-tools rv" id="wallFilters" aria-label="壁纸分类"></div>
     <div style="display:flex;justify-content:flex-end;margin:-4px 0 10px"><span class="wall-count" id="wallCount">当前显示 18 / 内置完整 205 张</span></div>
-    <div class="wall-grid" id="wallGrid"></div>
+    <div class="wall-grid" id="wallGrid"><div class="wall-empty" id="wallLoading">壁纸预览加载中；如长时间未显示，请刷新页面或直接前往下载页取安装包。</div></div>
   </div>
 </section>
 
@@ -264,11 +266,12 @@
         <h3>奶蛙壁纸 · 桌面端</h3>
         <p>Windows 10/11 与 Linux 的便携客户端，本地解码 205 张壁纸，一键设为桌面壁纸，支持收藏与定时轮换。</p>
         <div class="tags"><span class="tag">v0.0.3</span><span class="tag">Windows 10/11</span><span class="tag">Linux x64</span><span class="tag">205 张内置</span><span class="tag">不联网</span></div>
-        <div class="art-actions"><a class="btn btn-y" href="download.html#desktop">去下载桌面端 ↓</a><a class="btn btn-g" href="#desktop">看运行实拍 ↑</a></div>
+        <div class="art-actions"><a class="btn btn-y" href="download.html#desktop">去下载桌面端 ↓</a><a class="btn btn-g" href="#desktop">看桌面场景 ↑</a></div>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer class="footer">
   <div class="wrap footer-in">
@@ -311,5 +314,6 @@
 
 <script src="assets/js/stars.js"></script>
 <script src="assets/js/site.js"></script>
+<script>setTimeout(function(){if(!document.documentElement.classList.contains('nw-ready'))document.documentElement.classList.remove('js');},1500);</script>
 </body>
 </html>

@@ -75,11 +75,12 @@
       iframe.src = iframe.dataset.src;
       iframe.addEventListener('load', function(){ frame.classList.add('ready'); }, {once:true});
     }
-    if(!window.matchMedia('(min-width: 901px)').matches) return;
+    let near = false;
     if('IntersectionObserver' in window){
-      const io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ load(); io.disconnect(); } }); }, {rootMargin: '360px 0px'});
+      const io = new IntersectionObserver(function(es){ es.forEach(function(en){ near = en.isIntersecting; if(near) load(); }); }, {rootMargin: '360px 0px'});
       io.observe(frame);
-    } else load();
+      window.addEventListener('resize', function(){ if(near) load(); }, {passive:true});
+    } else { near = true; load(); }
   }
 
   /* 桌面场景任务栏时钟 */
@@ -118,6 +119,7 @@
     const count = document.getElementById('wallCount');
     const lb = document.getElementById('wallLb');
     let data = [], curList = [], curIdx = 0, curCat = 'all';
+    let lbLastFocus = null;
 
     function showLb(i){
       if(!lb || !curList.length) return;
@@ -129,23 +131,45 @@
       $('.lb-meta', lb).textContent = x.catName + ' · ' + x.w + ' × ' + x.h + ' · 内置壁纸包';
       $('.lb-idx', lb).textContent = (curIdx + 1) + ' / ' + curList.length;
       const dl = $('#lbDl', lb); if(dl){ dl.href = x.full; dl.setAttribute('download', x.slug + '.webp'); }
+      const wasHidden = lb.hidden;
+      if(wasHidden) lbLastFocus = document.activeElement;
       lb.hidden = false; document.documentElement.classList.add('nw-lb-open');
+      if(wasHidden){ requestAnimationFrame(function(){ const cb = $('[data-lb-close]', lb); if(cb) cb.focus({preventScroll:true}); }); }
     }
-    function closeLb(){ if(!lb) return; lb.hidden = true; imgClear(); document.documentElement.classList.remove('nw-lb-open'); }
+    function closeLb(){
+      if(!lb) return;
+      lb.hidden = true; imgClear(); document.documentElement.classList.remove('nw-lb-open');
+      if(lbLastFocus && document.contains(lbLastFocus) && lbLastFocus.focus){ try{ lbLastFocus.focus({preventScroll:true}); }catch(e){} }
+      lbLastFocus = null;
+    }
     function imgClear(){ const im = lb && $('.lb-img', lb); if(im) im.removeAttribute('src'); }
     if(lb){
       $$('[data-lb-close]', lb).forEach(function(b){ b.addEventListener('click', closeLb); });
       $('.lb-prev', lb).addEventListener('click', function(){ showLb(curIdx - 1); });
       $('.lb-next', lb).addEventListener('click', function(){ showLb(curIdx + 1); });
       lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
-      let touchX = null;
-      lb.addEventListener('touchstart', function(e){ if(e.touches.length === 1) touchX = e.touches[0].clientX; }, {passive:true});
-      lb.addEventListener('touchend', function(e){ if(touchX === null) return; const dx = (e.changedTouches[0] ? e.changedTouches[0].clientX : touchX) - touchX; touchX = null; if(Math.abs(dx) > 45) showLb(curIdx + (dx < 0 ? 1 : -1)); }, {passive:true});
+      let touchX = null, touchY = null;
+      lb.addEventListener('touchstart', function(e){ if(e.touches.length === 1){ touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; } }, {passive:true});
+      lb.addEventListener('touchend', function(e){
+        if(touchX === null) return;
+        const t = e.changedTouches[0] || {clientX: touchX, clientY: touchY};
+        const dx = t.clientX - touchX, dy = t.clientY - touchY;
+        touchX = null; touchY = null;
+        if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.35) showLb(curIdx + (dx < 0 ? 1 : -1));
+      }, {passive:true});
       document.addEventListener('keydown', function(e){
         if(lb.hidden) return;
         if(e.key === 'Escape'){ closeLb(); }
         else if(e.key === 'ArrowLeft'){ showLb(curIdx - 1); }
         else if(e.key === 'ArrowRight'){ showLb(curIdx + 1); }
+        else if(e.key === 'Tab'){
+          const focusables = $$('a[href], button:not([disabled])', lb).filter(function(el){ return el.offsetParent !== null; });
+          if(!focusables.length) return;
+          const first = focusables[0], last = focusables[focusables.length - 1];
+          if(!lb.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+          else if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+          else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+        }
       });
     }
     function render(){
@@ -179,15 +203,20 @@
   function initNav(){
     const btn = document.getElementById('navToggle'); if(!btn) return;
     const top = btn.closest('.top'); if(!top) return;
-    function closeNav(){ top.classList.remove('nav-open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '☰'; }
+    const navLinks = $$('.nav a', top), firstLink = navLinks[0];
+    function closeNav(returnFocus){
+      top.classList.remove('nav-open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '☰';
+      if(returnFocus) btn.focus();
+    }
     btn.addEventListener('click', function(e){
       e.stopPropagation();
       const open = top.classList.toggle('nav-open');
       btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? '✕' : '☰';
+      if(open && firstLink) firstLink.focus({preventScroll:true});
     });
-    $$('.nav a', top).forEach(function(a){ a.addEventListener('click', closeNav); });
-    document.addEventListener('click', function(e){ if(top.classList.contains('nav-open') && !e.target.closest('.top')) closeNav(); });
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && top.classList.contains('nav-open')) closeNav(); });
+    navLinks.forEach(function(a){ a.addEventListener('click', function(){ closeNav(false); }); });
+    document.addEventListener('click', function(e){ if(top.classList.contains('nav-open') && !e.target.closest('.top')) closeNav(false); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && top.classList.contains('nav-open')) closeNav(true); });
   }
 
   /* 桌面场景：点缩略图切换壁纸（仅演示预览） */
@@ -199,7 +228,7 @@
       box.innerHTML = list.map(function(x, i){
         return '<button type="button" class="ds-btn' + (i === 0 ? ' on' : '') + '" data-slug="' + esc(x.slug) + '" title="' + esc(x.title) + '" aria-label="预览桌面壁纸：' + esc(x.title) + '" aria-pressed="' + (i === 0) + '"><img src="' + esc(x.thumb) + '" alt="" loading="lazy"></button>';
       }).join('');
-      let cur = list[0].slug;
+      let cur = list[0].slug, seq = 0;
       if(nameEl) nameEl.textContent = list[0].short;
       $$('.ds-btn', box).forEach(function(btn){
         btn.addEventListener('click', function(){
@@ -208,10 +237,11 @@
           $$('.ds-btn', box).forEach(function(b){ b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
           if(nameEl) nameEl.textContent = x.short;
           if(!bg) return;
+          const my = ++seq;
           bg.style.opacity = '0';
           const tmp = new Image();
-          tmp.onload = function(){ setTimeout(function(){ bg.src = x.full; bg.style.opacity = '1'; }, 170); };
-          tmp.onerror = function(){ bg.style.opacity = '1'; };
+          tmp.onload = function(){ setTimeout(function(){ if(my !== seq) return; bg.src = x.full; bg.style.opacity = '1'; }, 170); };
+          tmp.onerror = function(){ if(my === seq) bg.style.opacity = '1'; };
           tmp.src = x.full;
         });
       });
@@ -229,6 +259,7 @@
     document.documentElement.classList.toggle('motion-off', NV.motion === false);
     syncMotionBtn();
     initNav(); initReveal(); bindTilt(document); initLiveFrame(); initDeskClock(); initDeskSwitch(); initCopy(); initWall();
+    document.documentElement.classList.add('nw-ready');
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
