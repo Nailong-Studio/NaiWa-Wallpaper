@@ -449,3 +449,33 @@ html.motion-off{scroll-behavior:auto}
 }
 
 .wall-empty{grid-column:1/-1;padding:26px 20px;border:1px dashed rgba(239,231,212,.2);border-radius:14px;color:#a79e8d;font-size:13px;line-height:1.9;text-align:center}
+
+/* ---------- v1.4.0: 首屏默认就是可交互的浏览器新标签页 ---------- */
+.hero-live{padding:22px 0 0}
+.hero-live .hero-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.hero-live .hero-copy{min-width:0;flex:1 1 520px}
+.hero-live h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.1vw,40px);line-height:1.24;letter-spacing:.01em;color:#f6efdd;margin:10px 0 6px}
+.hero-live .hero-lede{font-size:13.5px;line-height:1.85;color:#b9b09f;max-width:780px}
+.hero-live .hero-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.hero-live .hero-cta{margin-top:0;justify-content:flex-end}
+.hero-live .hero-meta{margin-top:0;justify-content:flex-end}
+.hero-browser-wrap{margin-top:16px}
+.hero-browser{border-radius:16px;box-shadow:0 34px 70px -30px rgba(0,0,0,.95),0 0 0 6px rgba(255,216,61,.05)}
+.hero-browser-body{aspect-ratio:16/8.7}
+.hero-browser-body .hero-poster{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-browser-body .hero-live-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0a10;z-index:2}
+.hero-browser-body .hero-mobile-cta{display:none;position:absolute;right:12px;bottom:12px;z-index:4;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:var(--yellow);color:var(--ink-on-y);font-size:12px;font-weight:600;box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+@media(max-width:900px){
+  .hero-live{padding-top:22px}
+  .hero-live .hero-intro{gap:14px}
+  .hero-live .hero-side{align-items:flex-start;width:100%}
+  .hero-live .hero-cta{justify-content:flex-start}
+  .hero-live .hero-meta{justify-content:flex-start}
+  .hero-browser-body{aspect-ratio:16/10}
+  .hero-browser-body .hero-live-iframe{display:none!important}
+  .hero-browser-body .hero-mobile-cta{display:inline-flex}
+}
+@media(max-width:640px){
+  .hero-live .hero-cta .btn{flex:1 1 auto}
+  .hero-live h1{font-size:clamp(27px,7.5vw,34px)}
+}

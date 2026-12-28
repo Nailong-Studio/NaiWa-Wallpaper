@@ -52,16 +52,18 @@
 
 <main id="main-content">
 <!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="wrap hero-grid">
+<section class="hero hero-live">
+  <div class="wrap hero-intro">
     <div class="hero-copy">
       <div class="hero-badge"><img src="assets/mf-logo.webp" alt=""><span><b>奶蛙 Milky Frog</b> · 浏览器插件 + 桌面客户端</span></div>
-      <h1>把奶蛙，<br>装进<span class="hl">浏览器</span><br>和<span class="hl">桌面</span>。</h1>
-      <p class="hero-lede">一个 <b>Chrome / Edge 新标签页插件</b>，一个 <b>Windows / Linux 桌面客户端</b>。205 张奶蛙壁纸已经打包进去——打开新标签页是它，设成桌面壁纸也是它。离线可用、不联网、不统计。</p>
+      <h1>把奶蛙，装进<span class="hl">浏览器</span>和<span class="hl">桌面</span>。</h1>
+      <p class="hero-lede">打开就是浏览器新标签页：大时钟、搜索框和奶蛙壁纸。Chrome / Edge 插件 + Windows / Linux 客户端，205 张壁纸已经打包进去，离线可用、不联网、不统计。</p>
+    </div>
+    <div class="hero-side">
       <div class="hero-cta">
         <a class="btn btn-y" href="download.html#extension">下载浏览器插件 ↓</a>
         <a class="btn btn-g" href="download.html#desktop">下载桌面客户端 ↓</a>
-        <a class="textlink" href="https://naiwa-wallpaper.pages.dev/" target="_blank" rel="noopener">先在线试插件 ↗</a>
+        <a class="textlink" href="https://naiwa-wallpaper.pages.dev/" target="_blank" rel="noopener">新窗口打开 ↗</a>
       </div>
       <div class="hero-meta">
         <span><b>205</b> 张内置壁纸</span>
@@ -70,30 +72,32 @@
         <span><b>MIT</b> · 不收集数据</span>
       </div>
     </div>
+  </div>
 
-    <div class="hero-stage">
-      <div class="browser tilt" data-tilt="4">
-        <div class="browser-bar">
-          <div class="b-tabs">
-            <span class="b-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="b-tab"><img src="assets/mf-logo.webp" alt="">新标签页</span>
-            <span class="b-tab inactive">奶蛙壁纸 · 设置</span>
-            <span class="b-plus" aria-hidden="true">＋</span>
-          </div>
-          <div class="b-url">
-            <span class="b-nav" aria-hidden="true">← → ↻</span>
-            <span class="b-addr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>chrome://newtab · 奶蛙壁纸 · 插件已启用</span>
-            <span class="b-ext"><span class="b-ext-icon" title="奶蛙壁纸插件已启用"><img src="assets/mf-logo.webp" alt="奶蛙壁纸插件"></span></span>
-          </div>
+  <div class="wrap hero-browser-wrap">
+    <div class="browser hero-browser">
+      <div class="browser-bar">
+        <div class="b-tabs">
+          <span class="b-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="b-tab"><img src="assets/mf-logo.webp" alt="">新标签页</span>
+          <span class="b-tab inactive">奶蛙壁纸 · 设置</span>
+          <span class="b-plus" aria-hidden="true">＋</span>
         </div>
-        <div class="browser-body">
-          <img src="assets/ext-newtab.webp" alt="奶蛙壁纸浏览器插件在新标签页运行：大时钟、搜索框、奶蛙壁纸和收藏、下载、换一张、设置按钮" width="1440" height="900">
+        <div class="b-url">
+          <span class="b-nav" aria-hidden="true">← → ↻</span>
+          <span class="b-addr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>chrome://newtab · 奶蛙壁纸 · 真实插件页面，可直接点击操作</span>
+          <span class="b-ext"><span class="b-ext-icon" title="奶蛙壁纸插件已启用"><img src="assets/mf-logo.webp" alt="奶蛙壁纸插件"></span></span>
         </div>
       </div>
-      <div class="hero-flags">
-        <div class="ext-flag"><span class="dot" aria-hidden="true"></span><span><b>浏览器插件 · 已在新标签页运行</b><span>奶蛙壁纸 v1.7.6 · <em>Chrome / Edge</em> · 离线 205 张</span></span></div>
-        <a class="hero-peek" href="#desktop"><img src="assets/desktop-bg.webp" alt=""><span><b>也要桌面壁纸？</b><span>桌面客户端 v0.0.3 · Windows / Linux<em>↓</em></span></span></a>
+      <div class="browser-body hero-browser-body">
+        <img class="hero-poster" src="assets/ext-newtab.webp" alt="奶蛙壁纸浏览器插件在新标签页运行：大时钟、搜索框、奶蛙壁纸和收藏、下载、换一张、设置按钮" width="1440" height="900">
+        <iframe class="hero-live-iframe" src="https://naiwa-wallpaper.pages.dev/" title="奶蛙壁纸浏览器插件在线预览：真实新标签页，可直接点击换一张、收藏、下载、设置" loading="eager" referrerpolicy="no-referrer"></iframe>
+        <a class="live-mobile-cta hero-mobile-cta" href="https://naiwa-wallpaper.pages.dev/" target="_blank" rel="noopener">打开在线预览 ↗</a>
       </div>
+    </div>
+    <div class="hero-flags">
+      <div class="ext-flag"><span class="dot" aria-hidden="true"></span><span><b>浏览器插件 · 已在新标签页运行</b><span>奶蛙壁纸 v1.7.6 · <em>Chrome / Edge</em> · 离线 205 张</span></span></div>
+      <a class="hero-peek" href="#desktop"><img src="assets/desktop-bg.webp" alt=""><span><b>还要桌面壁纸？</b><span>桌面客户端 v0.0.3 · Windows / Linux<em>↓</em></span></span></a>
     </div>
   </div>
 
