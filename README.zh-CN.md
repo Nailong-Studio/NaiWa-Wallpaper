@@ -13,15 +13,15 @@
 
 ## 这是什么
 
-这个仓库只放**壁纸软件**。全部 408 件原始素材、前世今生与全网搜集已迁到姊妹仓库 **[奶蛙宇宙 NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)**；本仓只保留壁纸软件运行所需的 205 张精选壁纸与代码。
+这个仓库只放**壁纸软件**。全部 2262 件藏品、前世今生与全网搜集在姊妹仓库 **[奶蛙宇宙 NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)**；本仓只保留壁纸软件运行所需的 205 张精选壁纸与代码。
 
 | 产品 | 位置 | 版本 | 说明 |
 | --- | --- | --- | --- |
 | **桌面客户端** | `desktop/` | v0.0.3 | Windows 10/11 与 Linux；内置 205 张壁纸，按横屏 / 竖屏 / 方形 / 4K / 姿势分类，一键设为桌面壁纸、收藏、随机、定时轮换 |
 | **新标签页扩展** | `extension/` | v1.7.6 | Chrome / Edge Manifest V3；把新标签页换成奶蛙每日精选壁纸，大时钟、问候语、搜索框；不读页面、不注入脚本 |
-| **产品站 + 下载页** | `site/` | v1.3.0 | 浏览器插件 / 桌面端运行实拍、205 张内置壁纸预览墙（18 张灯箱样例）、独立 `download.html`（四个直接下载文件 + 安装步骤 + SHA-256）；部署到 Cloudflare Pages `naiwawallpaper` |
+| **产品站 + 下载页** | `site/` | v1.4.0 | 首屏默认通栏浏览器框，内嵌真实新标签页插件可直接操作；205 张内置壁纸预览墙（18 张灯箱样例）、独立 `download.html`（四个直接下载文件 + 安装步骤 + SHA-256）；部署到 Cloudflare Pages `naiwawallpaper` |
 
-> 原 `NaiWa-NewTab` 仓库已并入本仓 `extension/` 目录；原素材库房网站与 `assets.json` 已迁往 `NaiWa-Verse`。
+> 浏览器扩展就在本仓 `extension/`；全部素材与 `assets.json` 在 `NaiWa-Verse`。
 
 ## 下载
 
@@ -41,7 +41,7 @@
 │   ├── scripts/build_site.py  ← 生成预览页与离线安装 zip（dist/）
 │   └── scripts/check_page_contract.py ← 扩展页面与安装包门禁
 ├── site/             ← 产品站 + 下载页（Cloudflare Pages: naiwawallpaper）
-│   ├── index.html    ← 首屏浏览器实拍、插件在线预览、桌面场景、18 张壁纸灯箱
+│   ├── index.html    ← 首屏内嵌真实插件浏览器框、桌面场景、18 张壁纸灯箱
 │   ├── download.html ← 4 个具体文件下载 / 安装步骤 / SHA-256 / FAQ
 │   └── assets/       ← 字体、截图、壁纸缩略/大图、CSS/JS、官方 Logo
 ├── scripts/check_repo.py ← 仓库门禁
