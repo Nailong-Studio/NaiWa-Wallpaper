@@ -89,6 +89,7 @@ def main() -> int:
     site_dir = ROOT / "site"
     for f in ["index.html", "download.html", "404.html", "manifest.webmanifest", "robots.txt", "sitemap.xml",
               "assets/css/site.css", "assets/js/site.js", "assets/js/stars.js", "assets/wallpapers.json",
+              "assets/vendor/glightbox/glightbox.min.js", "assets/vendor/glightbox/glightbox.min.css", "assets/vendor/glightbox/LICENSE.md",
               "assets/ext-newtab.webp", "assets/ext-settings.webp", "assets/desktop-preview.webp",
               "assets/desktop-bg.webp", "assets/mf-logo.webp"]:
         fail(p, (site_dir / f).is_file(), f"missing site/{f}")
@@ -113,7 +114,7 @@ def main() -> int:
     fail(p, "chrome" in index.lower() and "edge" in index.lower(), "site/index.html should name Chrome / Edge")
     fail(p, "assets/ext-newtab.webp" in index, "site/index.html should show the real extension screenshot")
     fail(p, "assets/desktop-preview.webp" in index, "site/index.html should show the real desktop screenshot")
-    for needle in ['id="deskBg"', 'id="dsList"', 'id="navToggle"', 'id="lbDl"', 'application/ld+json', 'id="wallLoading"', 'class="skip-link"', 'id="main-content"', 'nw-ready']:
+    for needle in ['id="deskBg"', 'id="dsList"', 'id="navToggle"', 'assets/vendor/glightbox/glightbox.min.js', 'application/ld+json', 'id="wallLoading"', 'class="skip-link"', 'id="main-content"', 'nw-ready']:
         fail(p, needle in index, f"site/index.html missing interactive element {needle!r}")
     for needle in ['id="navToggle"', 'aria-controls="siteNav"', 'class="skip-link"', 'id="main-content"', 'nw-ready']:
         fail(p, needle in download, f"site/download.html missing {needle!r}")

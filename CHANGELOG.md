@@ -1,5 +1,11 @@
 # 变更日志 · 奶蛙壁纸 · NaiWa Wallpaper
 
+## v1.4.1（2026-12-29）· 壁纸大图灯箱改用 GLightbox（开源替换手写灯箱）
+
+- **开源替换**：移除 `site.js` 里约 86 行手写大图灯箱（prev/next、Esc、焦点陷阱、触摸滑动、遮罩关闭）和 `site.css` 约 70 行 `.lb*` 样式，改用 **GLightbox 3.3.1**（MIT，自托管 `site/assets/vendor/glightbox/`，含 LICENSE）；支持键盘 ←/→/Esc、触摸滑动、缩放、HTML 描述内下载链接。
+- **保留交互**：壁纸墙筛选、18 张预览卡、灯箱标题/分类/尺寸/下载这张预览图/去下载完整版；筛选后灯箱按当前列表重建。
+- **验证**：本地/线上 1440 卡片 18 张、点开灯箱、next/prev/键盘/关闭、筛选后灯箱列表正确、390/320 无溢出、0 console error；`check_repo.py`、`extension/scripts/check_page_contract.py` PASS。
+
 ## v1.4.0（2026-12-28）· 默认首屏就是浏览器新标签页（在线可点）
 
 - **首屏重做**：打开 `naiwawallpaper.pages.dev` 默认看到的不再是半边文字 + 静态截图，而是通栏 Chrome 浏览器框，框内直接加载真实插件预览页 `naiwa-wallpaper.pages.dev`（新标签页壁纸背景、时钟、搜索框、收藏/下载/换图/设置都能直接点）。不用再往下滚或单独点「在线预览」。

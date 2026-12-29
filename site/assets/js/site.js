@@ -112,65 +112,38 @@
     });
   }
 
-  /* 壁纸墙 + 大图灯箱 */
+  /* 壁纸墙 + 大图灯箱（GLightbox） */
   function initWall(){
     const grid = document.getElementById('wallGrid'); if(!grid) return;
     const filters = document.getElementById('wallFilters');
     const count = document.getElementById('wallCount');
-    const lb = document.getElementById('wallLb');
-    let data = [], curList = [], curIdx = 0, curCat = 'all';
-    let lbLastFocus = null;
+    let data = [], curList = [], curCat = 'all', lb = null, lbElsKey = '';
 
-    function showLb(i){
-      if(!lb || !curList.length) return;
-      curIdx = (i + curList.length) % curList.length;
-      const x = curList[curIdx];
-      const img = $('.lb-img', lb);
-      img.src = x.full; img.alt = x.title;
-      $('.lb-title', lb).textContent = x.title;
-      $('.lb-meta', lb).textContent = x.catName + ' · ' + x.w + ' × ' + x.h + ' · 内置壁纸包';
-      $('.lb-idx', lb).textContent = (curIdx + 1) + ' / ' + curList.length;
-      const dl = $('#lbDl', lb); if(dl){ dl.href = x.full; dl.setAttribute('download', x.slug + '.webp'); }
-      const wasHidden = lb.hidden;
-      if(wasHidden) lbLastFocus = document.activeElement;
-      lb.hidden = false; document.documentElement.classList.add('nw-lb-open');
-      if(wasHidden){ requestAnimationFrame(function(){ const cb = $('[data-lb-close]', lb); if(cb) cb.focus({preventScroll:true}); }); }
-    }
-    function closeLb(){
-      if(!lb) return;
-      lb.hidden = true; imgClear(); document.documentElement.classList.remove('nw-lb-open');
-      if(lbLastFocus && document.contains(lbLastFocus) && lbLastFocus.focus){ try{ lbLastFocus.focus({preventScroll:true}); }catch(e){} }
-      lbLastFocus = null;
-    }
-    function imgClear(){ const im = lb && $('.lb-img', lb); if(im) im.removeAttribute('src'); }
-    if(lb){
-      $$('[data-lb-close]', lb).forEach(function(b){ b.addEventListener('click', closeLb); });
-      $('.lb-prev', lb).addEventListener('click', function(){ showLb(curIdx - 1); });
-      $('.lb-next', lb).addEventListener('click', function(){ showLb(curIdx + 1); });
-      lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
-      let touchX = null, touchY = null;
-      lb.addEventListener('touchstart', function(e){ if(e.touches.length === 1){ touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; } }, {passive:true});
-      lb.addEventListener('touchend', function(e){
-        if(touchX === null) return;
-        const t = e.changedTouches[0] || {clientX: touchX, clientY: touchY};
-        const dx = t.clientX - touchX, dy = t.clientY - touchY;
-        touchX = null; touchY = null;
-        if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.35) showLb(curIdx + (dx < 0 ? 1 : -1));
-      }, {passive:true});
-      document.addEventListener('keydown', function(e){
-        if(lb.hidden) return;
-        if(e.key === 'Escape'){ closeLb(); }
-        else if(e.key === 'ArrowLeft'){ showLb(curIdx - 1); }
-        else if(e.key === 'ArrowRight'){ showLb(curIdx + 1); }
-        else if(e.key === 'Tab'){
-          const focusables = $$('a[href], button:not([disabled])', lb).filter(function(el){ return el.offsetParent !== null; });
-          if(!focusables.length) return;
-          const first = focusables[0], last = focusables[focusables.length - 1];
-          if(!lb.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
-          else if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-          else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-        }
+    function currentKey(){ return curCat + ':' + curList.map(function(x){ return x.slug; }).join('|'); }
+    function lbElements(){
+      return curList.map(function(x){
+        return {
+          href: x.full,
+          type: 'image',
+          title: x.title,
+          description: '<div class="nw-lb-meta"><b>' + esc(x.catName) + '</b> · ' + esc(String(x.w)) + ' × ' + esc(String(x.h)) + ' · 内置壁纸包<br><a href="' + esc(x.full) + '" download="' + esc(x.slug) + '.webp">下载这张预览图 ↓</a> · <a href="download.html">去下载完整版 ↓</a></div>'
+        };
       });
+    }
+    function ensureLb(){
+      if(!window.GLightbox) return null;
+      const key = currentKey();
+      if(!lb){
+        lb = GLightbox({elements: lbElements(), touchNavigation: true, loop: true, zoomable: true, draggable: true, slideEffect: 'slide', openEffect: 'fade', closeEffect: 'fade', moreLength: 0, descPosition: 'bottom'});
+        lbElsKey = key;
+      } else if(lbElsKey !== key){
+        lb.setElements(lbElements()); lbElsKey = key;
+      }
+      return lb;
+    }
+    function showLb(i){
+      const l = ensureLb(); if(!l || !curList.length) return;
+      l.openAt(i);
     }
     function render(){
       curList = curCat === 'all' ? data.slice() : data.filter(function(x){ return x.cat === curCat; });

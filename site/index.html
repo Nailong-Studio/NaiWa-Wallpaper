@@ -16,6 +16,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script>document.documentElement.classList.add('js');window.NV={motion:(function(){try{return localStorage.getItem('nw_motion')!=='off'}catch(e){return true}})()};</script>
+<link rel="stylesheet" href="assets/vendor/glightbox/glightbox.min.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <noscript><style>.rv{opacity:1!important;transform:none!important}.live-body iframe{display:none}.live-mobile-cta{display:inline-flex}</style></noscript>
 <script type="application/ld+json">
@@ -296,27 +297,8 @@
 </div><!-- /page -->
 </div><!-- /stage -->
 
-<!-- wallpaper lightbox -->
-<div class="lb" id="wallLb" hidden role="dialog" aria-modal="true" aria-label="壁纸大图">
-  <div class="lb-box">
-    <div class="lb-head">
-      <span class="crumb">WALLPAPER PREVIEW · 内置壁纸</span>
-      <div class="lb-btns">
-        <span class="lb-idx" style="margin-right:6px;color:#9f9686;font-size:11px"></span>
-        <button class="lb-btn lb-prev" type="button" aria-label="上一张">←</button>
-        <button class="lb-btn lb-next" type="button" aria-label="下一张">→</button>
-        <button class="lb-btn" type="button" data-lb-close aria-label="关闭大图">✕</button>
-      </div>
-    </div>
-    <div class="lb-stage"><img class="lb-img" src="" alt=""></div>
-    <div class="lb-foot">
-      <div><b class="lb-title"></b><small class="lb-meta"></small></div>
-      <div class="note"><a class="lb-dl" id="lbDl" href="#" download>下载这张预览图 ↓</a>· 完整 205 张都打包在插件和桌面端里 · <a href="download.html">去下载 ↓</a></div>
-    </div>
-  </div>
-</div>
-
 <script src="assets/js/stars.js"></script>
+<script src="assets/vendor/glightbox/glightbox.min.js"></script>
 <script src="assets/js/site.js"></script>
 <script>setTimeout(function(){if(!document.documentElement.classList.contains('nw-ready'))document.documentElement.classList.remove('js');},1500);</script>
 </body>

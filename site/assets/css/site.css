@@ -258,22 +258,15 @@ section[id],div[id]{scroll-margin-top:92px}
 @media(max-width:960px){.wall-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
 @media(max-width:640px){.wall-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wall-count{width:100%;margin-left:0}.wall-card .wc-meta{padding:20px 8px 7px}.wall-card .wc-meta b{font-size:11px}.wall-card .wc-zoom{display:none}}
 
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(4,3,8,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.lb[hidden]{display:none}
-.lb-box{width:min(1080px,100%);max-height:94vh;display:flex;flex-direction:column;gap:10px}
-.lb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#cfc6b6;font-size:11.5px}
-.lb-head .crumb{letter-spacing:.14em;color:#ffd83d;font-size:10px;text-transform:uppercase}
-.lb-btns{display:flex;gap:8px;align-items:center}
-.lb-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(239,231,212,.22);background:rgba(255,255,255,.04);color:#f4ecd9;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;transition:border-color .2s,background .2s}
-.lb-btn:hover{border-color:var(--yellow);background:rgba(255,216,61,.12);color:#ffe28c}
-.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.02);border:1px solid rgba(239,231,212,.1);border-radius:14px;overflow:hidden;padding:8px}
-.lb-stage img{max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 24px 60px -18px rgba(0,0,0,.8)}
-.lb-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.lb-foot b{display:block;font-family:var(--serif);font-size:19px;font-weight:500;color:#f5eddb}
-.lb-foot small{display:block;font-size:11px;color:#8f8779;margin-top:3px}
-.lb-foot .note{font-size:10.5px;color:#817a6e;text-align:right;line-height:1.7}
-.lb-foot .note a{color:var(--gold2);border-bottom:1px solid rgba(217,180,91,.35)}
+/* GLightbox 主题微调 */
+.glightbox-container .goverlay{background:rgba(4,3,8,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.glightbox-container .gslide-description{background:rgba(12,10,19,.97);color:#f4ecd9}
+.glightbox-container .gslide-title{font-family:var(--serif);color:#f5eddb;font-size:20px}
+.glightbox-container .gslide-desc{font-size:12px;line-height:1.8;color:#b8af9e}
+.glightbox-container .gslide-desc a{color:var(--gold2);text-decoration:underline}
+.nw-lb-meta b{color:var(--yellow);font-weight:500}
+.glightbox-container .gbtn{border-radius:50%;border:1px solid rgba(239,231,212,.22);background:rgba(255,255,255,.04);color:#f4ecd9}
+.glightbox-container .gbtn:hover{border-color:var(--yellow);background:rgba(255,216,61,.12);color:#ffe28c}
 
 /* ---------- final download CTA ---------- */
 .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
