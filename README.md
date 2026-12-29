@@ -19,7 +19,7 @@ This repository is **only the wallpaper software**. All 2,262 archived items, th
 | --- | --- | --- | --- |
 | **Desktop client** | `desktop/` | v0.1.0 | Windows 10/11 & Linux; 205 bundled wallpapers, filters, set-as-wallpaper, favourites, shuffle, timed rotation |
 | **New-tab extension** | `extension/` | v1.7.6 | Chrome/Edge Manifest V3; clock, greeting, search box, 205 bundled wallpapers |
-| **Product site + download page** | `site/` | v1.4.2 | First screen is a full-width browser frame with the live new-tab extension embedded and interactive; 18-wallpaper lightbox wall, and a dedicated `download.html` with four direct files, install steps and SHA-256; Cloudflare Pages `naiwawallpaper` |
+| **Product site + download page** | `site/` | v1.4.3 | First screen is a full-width browser frame with the live new-tab extension embedded and interactive; 18-wallpaper lightbox wall, and a dedicated `download.html` with four direct files, install steps and SHA-256; Cloudflare Pages `naiwawallpaper` |
 
 > The browser extension lives in `extension/`; all assets and `assets.json` live in `NaiWa-Verse`.
 

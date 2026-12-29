@@ -472,3 +472,19 @@ html.motion-off{scroll-behavior:auto}
   .hero-live .hero-cta .btn{flex:1 1 auto}
   .hero-live h1{font-size:clamp(27px,7.5vw,34px)}
 }
+
+/* Lenis smooth scroll (MIT, darkroom.engineering) — keep iframe interactive */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch],.lenis [data-lenis-prevent-keyboard],.lenis [data-lenis-prevent-vertical],.lenis [data-lenis-prevent-horizontal]{overscroll-behavior:contain}
+
+/* Cross-document View Transitions (progressive) */
+@view-transition{navigation:auto}
+header.top{view-transition-name:nw-site-header}
+footer.footer{view-transition-name:nw-site-footer}
+::view-transition-old(root){animation:nw-page-out .18s ease both}
+::view-transition-new(root){animation:nw-page-in .28s cubic-bezier(.16,1,.3,1) both}
+@keyframes nw-page-out{to{opacity:0}}
+@keyframes nw-page-in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

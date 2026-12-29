@@ -10,13 +10,27 @@
     b.textContent = NV.motion ? '✦ 动效 · 开' : '✧ 动效 · 关';
     b.setAttribute('aria-pressed', String(NV.motion));
   }
+  let nwLenis = null;
+  function initLenisScroll(){
+    if(nwLenis || NV.motion === false || typeof Lenis === 'undefined') return;
+    try {
+      nwLenis = new Lenis({ autoRaf:true, duration:1.05, smoothWheel:true, wheelMultiplier:0.95, anchors:{offset:-72}, autoResize:true, stopInertiaOnNavigate:true });
+      window.__wallLenis = nwLenis;
+    } catch(e) { nwLenis = null; window.__wallLenis = null; }
+  }
+  function destroyLenisScroll(){
+    if(!nwLenis) return;
+    try { nwLenis.destroy(); } catch(e){}
+    nwLenis = null; window.__wallLenis = null;
+  }
+
   function setMotion(on){
     NV.motion = !!on;
     try { localStorage.setItem('nw_motion', NV.motion ? 'on' : 'off'); } catch(e){}
     document.documentElement.classList.toggle('motion-off', !NV.motion);
     syncMotionBtn();
     window.dispatchEvent(new CustomEvent('nv:motion', {detail: NV.motion}));
-    if(NV.motion){ bindTilt(document); revealCheck(); }
+    if(NV.motion){ initLenisScroll(); bindTilt(document); revealCheck(); } else { destroyLenisScroll(); }
   }
   NV.setMotion = setMotion;
 
@@ -230,6 +244,7 @@
       b.addEventListener('click', function(){ setMotion(!NV.motion); });
     }
     document.documentElement.classList.toggle('motion-off', NV.motion === false);
+    initLenisScroll();
     syncMotionBtn();
     initNav(); initReveal(); bindTilt(document); initLiveFrame(); initDeskClock(); initDeskSwitch(); initCopy(); initWall();
     document.documentElement.classList.add('nw-ready');

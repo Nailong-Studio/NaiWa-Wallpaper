@@ -1,5 +1,11 @@
 # 变更日志 · 奶蛙壁纸 · NaiWa Wallpaper
 
+## v1.4.3（2026-12-29）· Lenis 平滑滚动 + 跨页 View Transitions + Speculation Rules 预取
+
+- **平滑滚动**：产品站自托管 **Lenis 1.3.32**（MIT，`site/assets/vendor/lenis/`），`site.js` 在动效开启时初始化、关闭时销毁；触屏保持原生，首屏内嵌插件 iframe 保持可交互（不套用 `iframe{pointer-events:none}` 规则）。
+- **跨页转场与预取**：`site.css` 增加 `@view-transition`（顶栏/页脚共享元素 + 正文淡入，`prefers-reduced-motion` 自动关闭）；三个页面加 `speculationrules` 同源 moderate 预取。
+- **验证**：本地 1440 / 390 无 error / 0 4xx、无横向溢出；滚轮 0 → 900 平滑滚动、`#extension` 锚点滚到 1054、iframe `pointer-events:auto`；动效关闭后 Lenis 销毁、原生滚动恢复（1054 → 1454）；`check_repo.py` PASS。
+
 ## v1.4.2（2026-12-29）· 桌面端 v0.1.0：开源库替换手写样板
 
 - **桌面端 v0.1.0**：`MainViewModel` / `WallpaperItem` 从手写 `INotifyPropertyChanged` 迁到 **CommunityToolkit.Mvvm 8.4.0** 的 `ObservableObject` + `[ObservableProperty]`；Linux 壁纸命令执行从手写 `Process` 迁到 **CliWrap 3.9.0**（保留 10 秒超时与八个桌面环境分支）；`csproj` 显式钉住 **SkiaSharp 2.88.9**。界面、交互与 205 张内置壁纸不变。
