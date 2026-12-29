@@ -22,8 +22,8 @@
 ## 一、功能编制
 
 - **壁纸来源**（设置面板内切换）
-  - 奶蛙主题（默认）：内置 205 张奶蛙壁纸（桌面横屏 73 / 手机竖屏 69 / 方形大图 34 / 4K 巨幕 5 / 姿势壁纸 24），开屏即显、随机换图，不依赖网络
-  - 奶蛙分类：全部 / 桌面横屏 / 手机竖屏 / 方形大图 / 4K 巨幕 / 姿势壁纸，按需供奉
+  - 奶蛙主题（默认）：内置 135 张奶蛙壁纸（桌面横屏 53 / 手机竖屏 67 / 方形大图 13 / 4K 巨幕 2），开屏即显、随机换图，不依赖网络
+  - 奶蛙分类：全部 / 桌面横屏 / 手机竖屏 / 方形大图 / 4K 巨幕，按需供奉
   - Bing 每日精选：自动获取最近数日的 Bing 高清壁纸，每天自动换新
   - 随机美图：从 Picsum 图库随机抽取，附带摄影师署名，不侵犯他人署名权
   - 自定义图片链接 / 上传本地图片
@@ -39,7 +39,7 @@
 
 ## 二、安装（Chrome / Edge，无需打包）
 
-1. 直接下载安装包 **[naiwa-wallpaper-v1.7.6.zip](https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.6.zip)**（或在 [在线预览页](https://naiwa-wallpaper.pages.dev/) 右下角点「下载扩展」），解压到任意目录；压缩包根目录就是 `manifest.json`，解压后直接选该目录即可
+1. 直接下载安装包 **[naiwa-wallpaper-v1.7.7.zip](https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.7.zip)**（或在 [在线预览页](https://naiwa-wallpaper.pages.dev/) 右下角点「下载扩展」），解压到任意目录；压缩包根目录就是 `manifest.json`，解压后直接选该目录即可
 2. 打开浏览器，地址栏输入 `chrome://extensions`（Edge 为 `edge://extensions`）
 3. 打开右上角（Edge 为左侧栏）的 **「开发者模式」** 开关
 4. 点击 **「加载已解压的扩展程序」**，选择解压后的扩展目录（仓库根目录即扩展本体）
@@ -63,15 +63,15 @@
 │   ├── storage.js       # 存储适配层（chrome.storage / localStorage）
 │   ├── sources.js       # 壁纸数据源（奶蛙内置包 / Bing / Picsum / 离线渐变）
 │   └── newtab.js        # 主逻辑（调度、收藏、设置、交互）
-├── wallpapers/          # 205 张奶蛙壁纸 + thumbs/ 缩略图 + list.json
+├── wallpapers/          # 135 张奶蛙壁纸 + thumbs/ 缩略图 + list.json
 └── icons/               # 插件图标 16/48/128
 ```
 
-`wallpapers/` 中的文件来自奶蛙宇宙 [NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)：`classic/`、`hd/`、`4k/`、`art/`、`frames/`、`emotes/`、`laugh-gallery/`、`mobile/`、`poses-wall/`。
+`wallpapers/` 中的文件来自奶蛙宇宙 [NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)：`classic/`、`hd/`、`4k/`、`art/`、`frames/`、`emotes/`、`mobile/`。
 
 `wallpapers/list.json` 记录每张图的 `file` / `thumb` / `title` / `category` / 尺寸。换图只需同步素材仓库对应文件，再重新生成清单。插件不自行生产素材，只负责陈列。
 
-`category` 取值：`desktop`（横屏 ≥1.5:1）、`vertical`（竖屏 ≤0.72:1）、`square`（近方形）、`4k`、`poses`（3D 立绘合成的竖屏壁纸）。
+`category` 取值：`desktop`（横屏 ≥1.5:1）、`vertical`（竖屏 ≤0.72:1）、`square`（近方形）、`4k`。
 
 ## 四、数据与隐私
 

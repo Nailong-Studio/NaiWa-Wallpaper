@@ -202,10 +202,9 @@ public sealed partial class MainWindow : Window
         var catVertical = this.FindControl<Button>("CatVertical");
         var catSquare = this.FindControl<Button>("CatSquare");
         var cat4k = this.FindControl<Button>("Cat4k");
-        var catPoses = this.FindControl<Button>("CatPoses");
         var catFav = this.FindControl<Button>("CatFav");
         if (catAll is null || catDesktop is null || catVertical is null || catSquare is null ||
-            cat4k is null || catPoses is null || catFav is null)
+            cat4k is null || catFav is null)
         {
             return;
         }
@@ -214,7 +213,6 @@ public sealed partial class MainWindow : Window
         catVertical.Content = $"手机竖屏  ·  {_vm.CountOf("vertical")}";
         catSquare.Content = $"方形大图  ·  {_vm.CountOf("square")}";
         cat4k.Content = $"4K 巨幕  ·  {_vm.CountOf("4k")}";
-        catPoses.Content = $"姿势壁纸  ·  {_vm.CountOf("poses")}";
         catFav.Content = $"我的收藏  ·  {_vm.FavoriteCount}";
     }
 
@@ -228,7 +226,6 @@ public sealed partial class MainWindow : Window
         SetClass("CatVertical", !favorites && _vm.Category == "vertical");
         SetClass("CatSquare", !favorites && _vm.Category == "square");
         SetClass("Cat4k", !favorites && _vm.Category == "4k");
-        SetClass("CatPoses", !favorites && _vm.Category == "poses");
     }
 
     private void SetClass(string name, bool selected)

@@ -177,7 +177,7 @@ async function refreshInner(force = false) {
     if (!catPool.length) catPool = naiwaCache;
     const pool = catPool.filter(it => !current || current.url !== urlOf(it));
     const chosen = pool[Math.floor(Math.random() * pool.length)] || catPool[0];
-    const CAT_LABELS = { desktop: '桌面横屏', vertical: '手机竖屏', square: '方形大图', '4k': '4K 巨幕', poses: '姿势壁纸' };
+    const CAT_LABELS = { desktop: '桌面横屏', vertical: '手机竖屏', square: '方形大图', '4k': '4K 巨幕' };
     const catLabel = CAT_LABELS[chosen.category] || '全部素材';
     current = {
       source: 'naiwa',

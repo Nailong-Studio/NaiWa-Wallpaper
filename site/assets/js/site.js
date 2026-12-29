@@ -164,14 +164,14 @@
       grid.innerHTML = curList.map(function(x, i){
         return '<button type="button" class="wall-card" data-slug="' + esc(x.slug) + '" style="animation-delay:' + Math.min(i * 28, 230) + 'ms" aria-label="查看 ' + esc(x.title) + ' 大图"><img src="' + esc(x.thumb) + '" alt="' + esc(x.title) + '" loading="lazy"><span class="wc-zoom">看大图 ↗</span><span class="wc-meta"><b>' + esc(x.short) + '</b><span>' + esc(x.catName) + '</span></span></button>';
       }).join('');
-      if(count) count.textContent = '当前显示 ' + curList.length + ' / 内置完整 205 张';
+      if(count) count.textContent = '当前显示 ' + curList.length + ' / 内置完整 135 张';
       $$('.wall-card', grid).forEach(function(b){
         b.addEventListener('click', function(){ const idx = curList.findIndex(function(x){ return x.slug === b.dataset.slug; }); if(idx >= 0) showLb(idx); });
       });
     }
     function renderFilters(){
       if(!filters) return;
-      const cats = [['all','全部'],['desktop','桌面横屏'],['vertical','手机竖屏'],['square','方形大图'],['4k','4K 巨幕'],['poses','姿势壁纸']];
+      const cats = [['all','全部'],['desktop','桌面横屏'],['vertical','手机竖屏'],['square','方形大图'],['4k','4K 巨幕']];
       filters.innerHTML = cats.map(function(c){
         const n = c[0] === 'all' ? data.length : data.filter(function(x){ return x.cat === c[0]; }).length;
         return '<button type="button" class="wall-filter' + (c[0] === 'all' ? ' on' : '') + '" data-cat="' + c[0] + '">' + c[1] + '<b>' + n + '</b></button>';

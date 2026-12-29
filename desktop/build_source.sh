@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 python3 - <<'PY'
 import zipfile, pathlib
 root = pathlib.Path('.')
-out = pathlib.Path('dist/NaiWaWallpaper-0.1.0-source.zip')
+out = pathlib.Path('dist/NaiWaWallpaper-0.1.1-source.zip')
 out.parent.mkdir(parents=True, exist_ok=True)
 skip_parts = {'bin','obj','dist','.git'}
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:

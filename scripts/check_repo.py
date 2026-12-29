@@ -80,7 +80,7 @@ def main() -> int:
 
     p = rep.section("extension inventory")
     wl = json.loads((ROOT / "extension/wallpapers/list.json").read_text(encoding="utf-8"))
-    fail(p, len(wl) == 205, f"expected 205 wallpapers in list.json, got {len(wl)}")
+    fail(p, len(wl) == 135, f"expected 135 wallpapers in list.json, got {len(wl)}")
     missing = [x["file"] for x in wl if not (ROOT / "extension" / x["file"]).is_file()]
     fail(p, not missing, f"{len(missing)} wallpapers missing on disk, e.g. {missing[:1]}")
     fail(p, ext_manifest.get("manifest_version") == 3, "extension manifest_version must be 3")
@@ -140,7 +140,7 @@ def main() -> int:
     for item in wall_json:
         for field in ("thumb", "full"):
             fail(p, (site_dir / item[field]).is_file(), f"site wallpaper asset missing: {item[field]}")
-    for c in ("desktop", "vertical", "square", "4k", "poses"):
+    for c in ("desktop", "vertical", "square", "4k"):
         fail(p, any(x.get("cat") == c for x in wall_json), f"site wallpapers.json missing category {c}")
 
     rep.render()

@@ -1,7 +1,7 @@
 {
   "name": "奶蛙壁纸 · NAIWA WALLPAPER",
   "short_name": "奶蛙壁纸",
-  "description": "Chrome / Edge 新标签页插件与 Windows / Linux 桌面客户端，205 张奶蛙壁纸内置，离线可用。",
+  "description": "Chrome / Edge 新标签页插件与 Windows / Linux 桌面客户端，135 张奶蛙壁纸内置，离线可用。",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",

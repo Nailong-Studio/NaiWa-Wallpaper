@@ -8,7 +8,6 @@ public static class CategoryLabels
         "vertical" => "手机竖屏",
         "square" => "方形大图",
         "4k" => "4K 巨幕",
-        "poses" => "姿势壁纸",
         _ => category
     };
 }

@@ -177,12 +177,11 @@
 
           <StackPanel Grid.Row="1" Margin="0,20,0,0" Spacing="4">
             <TextBlock Text="壁纸类别" Classes="section" Margin="10,0,0,8"/>
-            <Button x:Name="CatAll" Tag="all" Classes="cat" Content="全部壁纸  ·  205" Click="OnCategoryClick"/>
-            <Button x:Name="CatDesktop" Tag="desktop" Classes="cat" Content="桌面横屏  ·  73" Click="OnCategoryClick"/>
-            <Button x:Name="CatVertical" Tag="vertical" Classes="cat" Content="手机竖屏  ·  69" Click="OnCategoryClick"/>
-            <Button x:Name="CatSquare" Tag="square" Classes="cat" Content="方形大图  ·  34" Click="OnCategoryClick"/>
-            <Button x:Name="Cat4k" Tag="4k" Classes="cat" Content="4K 巨幕  ·  5" Click="OnCategoryClick"/>
-            <Button x:Name="CatPoses" Tag="poses" Classes="cat" Content="姿势壁纸  ·  24" Click="OnCategoryClick"/>
+            <Button x:Name="CatAll" Tag="all" Classes="cat" Content="全部壁纸  ·  135" Click="OnCategoryClick"/>
+            <Button x:Name="CatDesktop" Tag="desktop" Classes="cat" Content="桌面横屏  ·  53" Click="OnCategoryClick"/>
+            <Button x:Name="CatVertical" Tag="vertical" Classes="cat" Content="手机竖屏  ·  67" Click="OnCategoryClick"/>
+            <Button x:Name="CatSquare" Tag="square" Classes="cat" Content="方形大图  ·  13" Click="OnCategoryClick"/>
+            <Button x:Name="Cat4k" Tag="4k" Classes="cat" Content="4K 巨幕  ·  2" Click="OnCategoryClick"/>
             <Border Height="1" Background="{StaticResource Line}" Margin="10,10,10,8"/>
             <Button x:Name="CatFav" Tag="favorites" Classes="cat" Content="我的收藏  ·  0" Click="OnCategoryClick"/>
           </StackPanel>
@@ -201,8 +200,8 @@
 
           <StackPanel Grid.Row="3" Margin="0,18,0,0" Spacing="5">
             <Border Height="1" Background="{StaticResource Line}" Margin="0,0,0,8"/>
-            <TextBlock Text="205 张壁纸 · 本地离线" FontSize="11" Foreground="{StaticResource Muted}"/>
-            <TextBlock Text="v0.1.0 · Windows / Linux" FontSize="10" Foreground="{StaticResource Muted}"/>
+            <TextBlock Text="135 张壁纸 · 本地离线" FontSize="11" Foreground="{StaticResource Muted}"/>
+            <TextBlock Text="v0.1.1 · Windows / Linux" FontSize="10" Foreground="{StaticResource Muted}"/>
           </StackPanel>
         </Grid>
       </Border>

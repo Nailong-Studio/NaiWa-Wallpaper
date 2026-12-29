@@ -9,7 +9,7 @@
     <ApplicationIcon>Assets/logo.ico</ApplicationIcon>
     <AssemblyName>NaiWaWallpaper</AssemblyName>
     <RootNamespace>NaiWaWallpaper</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
   </PropertyGroup>
   <ItemGroup>
     <AvaloniaResource Include="Assets/logo.png" />

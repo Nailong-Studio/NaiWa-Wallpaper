@@ -26,7 +26,7 @@ ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).reso
 # Declared inventory size. Kept in one place so growing the wallpaper pack is a
 # single edit; the checks below then enforce that list.json, the ZIP and the
 # files on disk all agree with it.
-EXPECTED_WALLPAPERS = 205
+EXPECTED_WALLPAPERS = 135
 
 problems: list[str] = []
 
@@ -74,7 +74,7 @@ for item in items:
     require((ROOT / item["file"]).exists(), f"wallpaper file missing on disk: {item['file']}")
     require((ROOT / item["thumb"]).exists(), f"thumbnail missing on disk: {item['thumb']}")
 
-for required_category in ("desktop", "vertical", "square", "4k", "poses"):
+for required_category in ("desktop", "vertical", "square", "4k"):
     require(by_category.get(required_category, 0) > 0,
             f"category {required_category} is empty")
 

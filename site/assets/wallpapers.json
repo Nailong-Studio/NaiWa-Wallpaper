@@ -44,17 +44,6 @@
   "full": "assets/wallpapers/river-cross-f.webp"
  },
  {
-  "slug": "blush-laugh",
-  "title": "奶蛙-红晕大笑特写",
-  "short": "红晕大笑特写",
-  "cat": "desktop",
-  "catName": "桌面横屏",
-  "w": 2560,
-  "h": 1440,
-  "thumb": "assets/wallpapers/blush-laugh-t.webp",
-  "full": "assets/wallpapers/blush-laugh-f.webp"
- },
- {
   "slug": "night-watch",
   "title": "奶蛙-夜巡-02",
   "short": "夜巡-02",
@@ -88,26 +77,37 @@
   "full": "assets/wallpapers/liberty-f.webp"
  },
  {
-  "slug": "v-laugh",
-  "title": "奶蛙-仰头捧腹大笑",
-  "short": "仰头捧腹大笑",
-  "cat": "vertical",
-  "catName": "手机竖屏",
-  "w": 1200,
-  "h": 1800,
-  "thumb": "assets/wallpapers/v-laugh-t.webp",
-  "full": "assets/wallpapers/v-laugh-f.webp"
+  "slug": "hd-crossed",
+  "title": "奶蛙-高清-03",
+  "short": "高清 03",
+  "cat": "desktop",
+  "catName": "桌面横屏",
+  "w": 1920,
+  "h": 1080,
+  "thumb": "assets/wallpapers/hd-crossed-t.webp",
+  "full": "assets/wallpapers/hd-crossed-f.webp"
  },
  {
-  "slug": "v-smile",
-  "title": "奶蛙-桌边微笑",
-  "short": "桌边微笑",
-  "cat": "vertical",
-  "catName": "手机竖屏",
-  "w": 1440,
-  "h": 2508,
-  "thumb": "assets/wallpapers/v-smile-t.webp",
-  "full": "assets/wallpapers/v-smile-f.webp"
+  "slug": "hd-thinking",
+  "title": "奶蛙-高清-04",
+  "short": "高清 04",
+  "cat": "desktop",
+  "catName": "桌面横屏",
+  "w": 1920,
+  "h": 1080,
+  "thumb": "assets/wallpapers/hd-thinking-t.webp",
+  "full": "assets/wallpapers/hd-thinking-f.webp"
+ },
+ {
+  "slug": "hd-hands",
+  "title": "奶蛙-高清-06",
+  "short": "高清 06",
+  "cat": "desktop",
+  "catName": "桌面横屏",
+  "w": 1920,
+  "h": 1080,
+  "thumb": "assets/wallpapers/hd-hands-t.webp",
+  "full": "assets/wallpapers/hd-hands-f.webp"
  },
  {
   "slug": "v-sunset",
@@ -121,80 +121,80 @@
   "full": "assets/wallpapers/v-sunset-f.webp"
  },
  {
-  "slug": "sq-bend-laugh",
-  "title": "奶蛙-弯腰大笑",
-  "short": "弯腰大笑",
+  "slug": "v-cloud",
+  "title": "云上眺望",
+  "short": "云上眺望",
+  "cat": "vertical",
+  "catName": "手机竖屏",
+  "w": 1080,
+  "h": 1936,
+  "thumb": "assets/wallpapers/v-cloud-t.webp",
+  "full": "assets/wallpapers/v-cloud-f.webp"
+ },
+ {
+  "slug": "v-giant",
+  "title": "山巅巨人",
+  "short": "山巅巨人",
+  "cat": "vertical",
+  "catName": "手机竖屏",
+  "w": 1080,
+  "h": 1914,
+  "thumb": "assets/wallpapers/v-giant-t.webp",
+  "full": "assets/wallpapers/v-giant-f.webp"
+ },
+ {
+  "slug": "sq-emote02",
+  "title": "奶蛙-表情-02",
+  "short": "表情 02",
   "cat": "square",
   "catName": "方形大图",
   "w": 1080,
-  "h": 1440,
-  "thumb": "assets/wallpapers/sq-bend-laugh-t.webp",
-  "full": "assets/wallpapers/sq-bend-laugh-f.webp"
+  "h": 1080,
+  "thumb": "assets/wallpapers/sq-emote02-t.webp",
+  "full": "assets/wallpapers/sq-emote02-f.webp"
  },
  {
-  "slug": "sq-reading",
-  "title": "奶蛙-看书",
-  "short": "看书",
+  "slug": "sq-emote03",
+  "title": "奶蛙-表情-03",
+  "short": "表情 03",
   "cat": "square",
   "catName": "方形大图",
-  "w": 1254,
-  "h": 1254,
-  "thumb": "assets/wallpapers/sq-reading-t.webp",
-  "full": "assets/wallpapers/sq-reading-f.webp"
+  "w": 1080,
+  "h": 1069,
+  "thumb": "assets/wallpapers/sq-emote03-t.webp",
+  "full": "assets/wallpapers/sq-emote03-f.webp"
  },
  {
-  "slug": "k4-point",
-  "title": "奶蛙-4K-叉腰指点-03",
-  "short": "4K · 叉腰指点-03",
+  "slug": "sq-emote05",
+  "title": "奶蛙-表情-05",
+  "short": "表情 05",
+  "cat": "square",
+  "catName": "方形大图",
+  "w": 1080,
+  "h": 1075,
+  "thumb": "assets/wallpapers/sq-emote05-t.webp",
+  "full": "assets/wallpapers/sq-emote05-f.webp"
+ },
+ {
+  "slug": "k4-think",
+  "title": "奶蛙-4K-托腮沉思-04",
+  "short": "托腮沉思 04",
   "cat": "4k",
   "catName": "4K 巨幕",
-  "w": 3840,
-  "h": 3790,
-  "thumb": "assets/wallpapers/k4-point-t.webp",
-  "full": "assets/wallpapers/k4-point-f.webp"
+  "w": 2400,
+  "h": 2260,
+  "thumb": "assets/wallpapers/k4-think-t.webp",
+  "full": "assets/wallpapers/k4-think-f.webp"
  },
  {
-  "slug": "k4-laugh",
-  "title": "奶蛙-4K-捶头大笑-01",
-  "short": "4K · 捶头大笑-01",
+  "slug": "k4-shock",
+  "title": "奶蛙-4K-抱头震惊-02",
+  "short": "抱头震惊 02",
   "cat": "4k",
   "catName": "4K 巨幕",
-  "w": 3840,
-  "h": 3826,
-  "thumb": "assets/wallpapers/k4-laugh-t.webp",
-  "full": "assets/wallpapers/k4-laugh-f.webp"
- },
- {
-  "slug": "pose-flag",
-  "title": "举旗",
-  "short": "举旗",
-  "cat": "poses",
-  "catName": "姿势壁纸",
-  "w": 1080,
-  "h": 1920,
-  "thumb": "assets/wallpapers/pose-flag-t.webp",
-  "full": "assets/wallpapers/pose-flag-f.webp"
- },
- {
-  "slug": "pose-doctor",
-  "title": "出诊",
-  "short": "出诊",
-  "cat": "poses",
-  "catName": "姿势壁纸",
-  "w": 1080,
-  "h": 1920,
-  "thumb": "assets/wallpapers/pose-doctor-t.webp",
-  "full": "assets/wallpapers/pose-doctor-f.webp"
- },
- {
-  "slug": "pose-popcorn",
-  "title": "甜筒",
-  "short": "甜筒",
-  "cat": "poses",
-  "catName": "姿势壁纸",
-  "w": 1080,
-  "h": 1920,
-  "thumb": "assets/wallpapers/pose-popcorn-t.webp",
-  "full": "assets/wallpapers/pose-popcorn-f.webp"
+  "w": 2400,
+  "h": 2389,
+  "thumb": "assets/wallpapers/k4-shock-t.webp",
+  "full": "assets/wallpapers/k4-shock-f.webp"
  }
 ]
