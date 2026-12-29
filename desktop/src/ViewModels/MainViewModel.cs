@@ -1,22 +1,16 @@
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using Avalonia.Media.Imaging;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Avalonia.Threading;
 using NaiWaWallpaper.Models;
 using NaiWaWallpaper.Services;
 
 namespace NaiWaWallpaper.ViewModels;
 
-public sealed class MainViewModel : INotifyPropertyChanged
+public sealed partial class MainViewModel : ObservableObject
 {
     private readonly StateStore _store;
     private readonly AppState _state;
-    private string _search;
-    private string _category;
-    private bool _favoritesOnly;
-    private WallpaperItem? _selected;
-    private string _status;
     private CancellationTokenSource? _previewCts;
 
     public MainViewModel(LibraryService library, StateStore store, AppState state)
@@ -43,74 +37,51 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public IReadOnlyList<WallpaperItem> AllItems { get; }
     public ObservableCollection<WallpaperItem> Visible { get; }
 
-    public string Search
+    [ObservableProperty]
+    private string _search;
+
+    [ObservableProperty]
+    private string _category;
+
+    [ObservableProperty]
+    private bool _favoritesOnly;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSelection))]
+    [NotifyPropertyChangedFor(nameof(FavoriteButtonText))]
+    private WallpaperItem? _selected;
+
+    partial void OnSearchChanged(string value)
     {
-        get => _search;
-        set
-        {
-            if (_search == value) return;
-            _search = value ?? "";
-            _state.Search = _search;
-            OnPropertyChanged();
-            Refresh();
-        }
+        _state.Search = value ?? "";
+        Refresh();
     }
 
-    public string Category
+    partial void OnCategoryChanged(string value)
     {
-        get => _category;
-        set
-        {
-            if (_category == value) return;
-            _category = value;
-            _state.Category = _category;
-            OnPropertyChanged();
-            Refresh();
-        }
+        _state.Category = value;
+        Refresh();
     }
 
-    public bool FavoritesOnly
+    partial void OnFavoritesOnlyChanged(bool value) => Refresh();
+
+    partial void OnSelectedChanging(WallpaperItem? oldValue, WallpaperItem? newValue)
     {
-        get => _favoritesOnly;
-        set
-        {
-            if (_favoritesOnly == value) return;
-            _favoritesOnly = value;
-            OnPropertyChanged();
-            Refresh();
-        }
+        if (oldValue is not null) oldValue.Preview = null;
     }
 
-    public WallpaperItem? Selected
+    partial void OnSelectedChanged(WallpaperItem? value)
     {
-        get => _selected;
-        set
-        {
-            if (ReferenceEquals(_selected, value)) return;
-            if (_selected is not null) _selected.Preview = null;
-            _selected = value;
-            _state.CurrentKey = value?.Key;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(HasSelection));
-            OnPropertyChanged(nameof(FavoriteButtonText));
-            _ = LoadPreviewAsync(value);
-        }
+        _state.CurrentKey = value?.Key;
+        _ = LoadPreviewAsync(value);
     }
 
     public bool HasSelection => Selected is not null;
 
     public string FavoriteButtonText => Selected?.FavoriteGlyph ?? "☆ 收藏";
 
-    public string Status
-    {
-        get => _status;
-        set
-        {
-            if (_status == value) return;
-            _status = value;
-            OnPropertyChanged();
-        }
-    }
+    [ObservableProperty]
+    private string _status;
 
     public string CountText => $"{Visible.Count} / {AllItems.Count} 张";
 
@@ -159,12 +130,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public void Refresh()
     {
-        var keyword = (_search ?? "").Trim();
+        var keyword = (Search ?? "").Trim();
         IEnumerable<WallpaperItem> query = AllItems;
 
-        if (_category != "all")
+        if (Category != "all")
         {
-            query = query.Where(x => x.Category == _category);
+            query = query.Where(x => x.Category == Category);
         }
 
         if (FavoritesOnly)
@@ -284,8 +255,4 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
     }
 
-    public event PropertyChangedEventHandler? PropertyChanged;
-
-    private void OnPropertyChanged([CallerMemberName] string? name = null)
-        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }

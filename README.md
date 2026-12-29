@@ -17,9 +17,9 @@ This repository is **only the wallpaper software**. All 2,262 archived items, th
 
 | Product | Where | Version | What |
 | --- | --- | --- | --- |
-| **Desktop client** | `desktop/` | v0.0.3 | Windows 10/11 & Linux; 205 bundled wallpapers, filters, set-as-wallpaper, favourites, shuffle, timed rotation |
+| **Desktop client** | `desktop/` | v0.1.0 | Windows 10/11 & Linux; 205 bundled wallpapers, filters, set-as-wallpaper, favourites, shuffle, timed rotation |
 | **New-tab extension** | `extension/` | v1.7.6 | Chrome/Edge Manifest V3; clock, greeting, search box, 205 bundled wallpapers |
-| **Product site + download page** | `site/` | v1.4.1 | First screen is a full-width browser frame with the live new-tab extension embedded and interactive; 18-wallpaper lightbox wall, and a dedicated `download.html` with four direct files, install steps and SHA-256; Cloudflare Pages `naiwawallpaper` |
+| **Product site + download page** | `site/` | v1.4.2 | First screen is a full-width browser frame with the live new-tab extension embedded and interactive; 18-wallpaper lightbox wall, and a dedicated `download.html` with four direct files, install steps and SHA-256; Cloudflare Pages `naiwawallpaper` |
 
 > The browser extension lives in `extension/`; all assets and `assets.json` live in `NaiWa-Verse`.
 
@@ -27,7 +27,7 @@ This repository is **only the wallpaper software**. All 2,262 archived items, th
 
 - **Download page (recommended)**: <https://naiwawallpaper.pages.dev/download> — extension zip, Windows x64, Linux x64 and source zip with direct links, sizes, SHA-256 and install steps.
 - Product site: <https://naiwawallpaper.pages.dev/> — live browser preview, desktop-in-use scene and wallpaper wall.
-- Desktop release: [desktop-v0.0.3](https://github.com/Nailong-Studio/NaiWa-Wallpaper/releases/tag/desktop-v0.0.3)
+- Desktop release: [desktop-v0.1.0](https://github.com/Nailong-Studio/NaiWa-Wallpaper/releases/tag/desktop-v0.1.0)
 - Extension: [live preview](https://naiwa-wallpaper.pages.dev/) · [offline zip v1.7.6](https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.6.zip)
 - All assets & provenance: [NaiWa-Verse](https://naiwa-verse.pages.dev/)
 

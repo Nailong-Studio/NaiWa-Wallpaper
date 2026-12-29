@@ -1,5 +1,11 @@
 # 变更日志 · 奶蛙壁纸 · NaiWa Wallpaper
 
+## v1.4.2（2026-12-29）· 桌面端 v0.1.0：开源库替换手写样板
+
+- **桌面端 v0.1.0**：`MainViewModel` / `WallpaperItem` 从手写 `INotifyPropertyChanged` 迁到 **CommunityToolkit.Mvvm 8.4.0** 的 `ObservableObject` + `[ObservableProperty]`；Linux 壁纸命令执行从手写 `Process` 迁到 **CliWrap 3.9.0**（保留 10 秒超时与八个桌面环境分支）；`csproj` 显式钉住 **SkiaSharp 2.88.9**。界面、交互与 205 张内置壁纸不变。
+- **下载页与 README**：桌面端下载链接、文件名、大小、SHA-256 更新到 v0.1.0（Windows 59.1 MB / Linux 57.4 MB / 源码 21.3 MB）。
+- **验证**：`dotnet build -c Release` 0 warning / 0 error；Xvfb 下 Linux x64 构建启动、切卡、收藏、预览正常；`check_repo.py` PASS；下载页与 Release 资产回读 200。
+
 ## v1.4.1（2026-12-29）· 壁纸大图灯箱改用 GLightbox（开源替换手写灯箱）
 
 - **开源替换**：移除 `site.js` 里约 86 行手写大图灯箱（prev/next、Esc、焦点陷阱、触摸滑动、遮罩关闭）和 `site.css` 约 70 行 `.lb*` 样式，改用 **GLightbox 3.3.1**（MIT，自托管 `site/assets/vendor/glightbox/`，含 LICENSE）；支持键盘 ←/→/Esc、触摸滑动、缩放、HTML 描述内下载链接。

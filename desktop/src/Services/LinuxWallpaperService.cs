@@ -1,5 +1,6 @@
-using System.Diagnostics;
 using System.Linq;
+using CliWrap;
+using CliWrap.Buffered;
 
 namespace NaiWaWallpaper.Services;
 
@@ -259,37 +260,19 @@ public static class LinuxWallpaperService
 
     private static async Task<CommandResult> RunAsync(string executable, params string[] arguments)
     {
-        var startInfo = new ProcessStartInfo
-        {
-            FileName = executable,
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true
-        };
-        foreach (var argument in arguments) startInfo.ArgumentList.Add(argument);
-
-        using var process = new Process { StartInfo = startInfo };
         try
         {
-            process.Start();
-            var stdoutTask = process.StandardOutput.ReadToEndAsync();
-            var stderrTask = process.StandardError.ReadToEndAsync();
-
             using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-            try
-            {
-                await process.WaitForExitAsync(timeout.Token);
-            }
-            catch (OperationCanceledException)
-            {
-                try { process.Kill(true); } catch { }
-                await process.WaitForExitAsync();
-                return new CommandResult(false, "命令超时。");
-            }
-
-            var output = ((await stdoutTask) + "\n" + (await stderrTask)).Trim();
-            return new CommandResult(process.ExitCode == 0, output);
+            var result = await Cli.Wrap(executable)
+                .WithArguments(arguments)
+                .WithValidation(CommandResultValidation.None)
+                .ExecuteBufferedAsync(timeout.Token);
+            var output = (result.StandardOutput + "\n" + result.StandardError).Trim();
+            return new CommandResult(result.ExitCode == 0, output);
+        }
+        catch (OperationCanceledException)
+        {
+            return new CommandResult(false, "命令超时。");
         }
         catch (Exception ex)
         {

@@ -9,7 +9,7 @@
     <ApplicationIcon>Assets/logo.ico</ApplicationIcon>
     <AssemblyName>NaiWaWallpaper</AssemblyName>
     <RootNamespace>NaiWaWallpaper</RootNamespace>
-    <Version>0.0.3</Version>
+    <Version>0.1.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <AvaloniaResource Include="Assets/logo.png" />
@@ -20,5 +20,8 @@
     <PackageReference Include="Avalonia.Desktop" Version="11.3.0" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.0" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="CliWrap" Version="3.9.0" />
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
   </ItemGroup>
 </Project>

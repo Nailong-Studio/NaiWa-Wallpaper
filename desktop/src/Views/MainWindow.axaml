@@ -202,7 +202,7 @@
           <StackPanel Grid.Row="3" Margin="0,18,0,0" Spacing="5">
             <Border Height="1" Background="{StaticResource Line}" Margin="0,0,0,8"/>
             <TextBlock Text="205 张壁纸 · 本地离线" FontSize="11" Foreground="{StaticResource Muted}"/>
-            <TextBlock Text="v0.0.3 · Windows / Linux" FontSize="10" Foreground="{StaticResource Muted}"/>
+            <TextBlock Text="v0.1.0 · Windows / Linux" FontSize="10" Foreground="{StaticResource Muted}"/>
           </StackPanel>
         </Grid>
       </Border>

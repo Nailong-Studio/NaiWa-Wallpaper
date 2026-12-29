@@ -1,13 +1,18 @@
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using Avalonia.Media.Imaging;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace NaiWaWallpaper.Models;
 
-public sealed class WallpaperItem : INotifyPropertyChanged
+public sealed partial class WallpaperItem : ObservableObject
 {
+    [ObservableProperty]
     private Bitmap? _thumb;
+
+    [ObservableProperty]
     private Bitmap? _preview;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(FavoriteGlyph))]
     private bool _isFavorite;
 
     public required string Key { get; init; }
@@ -32,42 +37,5 @@ public sealed class WallpaperItem : INotifyPropertyChanged
 
     public string DetailMeta => $"{Width} × {Height} · {Orientation} · {CategoryLabel}";
 
-    public bool IsFavorite
-    {
-        get => _isFavorite;
-        set
-        {
-            if (_isFavorite == value) return;
-            _isFavorite = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(FavoriteGlyph));
-        }
-    }
-
     public string FavoriteGlyph => IsFavorite ? "★ 已收藏" : "☆ 收藏";
-
-    public Bitmap? Thumb
-    {
-        get => _thumb;
-        set
-        {
-            _thumb = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public Bitmap? Preview
-    {
-        get => _preview;
-        set
-        {
-            _preview = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public event PropertyChangedEventHandler? PropertyChanged;
-
-    private void OnPropertyChanged([CallerMemberName] string? name = null)
-        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }

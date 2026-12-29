@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.1.0（2026-12-29）
+
+桌面端源码重构：把手写的通用样板换成了成熟开源库，行为与界面不变。
+
+- **MVVM**：`MainViewModel`、`WallpaperItem` 改用 **CommunityToolkit.Mvvm 8.4.0**（MIT）的 `ObservableObject` + `[ObservableProperty]` 源生成器，删掉手写 `INotifyPropertyChanged` / setter 通知 / 属性字段重复声明。
+- **Linux 壁纸命令**：`LinuxWallpaperService.RunAsync` 改用 **CliWrap 3.9.0**（MIT）执行并收集 stdout/stderr，保留 10 秒超时取消与八个桌面环境分支。
+- **显式依赖**：`NaiWaWallpaper.csproj` 显式钉住 **SkiaSharp 2.88.9**（原先只靠 Avalonia 传递依赖），并补上 CommunityToolkit.Mvvm、CliWrap 引用。
+- **验证**：`dotnet build -c Release` 0 warning / 0 error；Xvfb 下启动 Linux x64 构建，卡片切换、预览加载、收藏与状态栏更新均正常；Windows x64 交叉发布产物生成成功。
+- 205 张内置壁纸、离线、无账号、无网络请求保持不变。
+
 ## v0.0.3（2026-11-20）
 
 从 Windows 单平台扩到 Windows + Linux 桌面。
