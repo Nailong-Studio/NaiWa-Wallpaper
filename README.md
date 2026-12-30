@@ -4,7 +4,7 @@
 
 [![Landing](https://img.shields.io/badge/landing-naiwawallpaper.pages.dev-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://naiwawallpaper.pages.dev/)
 [![Extension preview](https://img.shields.io/badge/extension%20preview-naiwa--wallpaper.pages.dev-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://naiwa-wallpaper.pages.dev/)
-[![Universe](https://img.shields.io/badge/assets-NaiWa%20Verse-FFD700?style=for-the-badge)](https://github.com/Nailong-Studio/NaiWa-Verse)
+[![Universe](https://img.shields.io/badge/assets-NaiWa%20Verse-FFD700?style=for-the-badge)](https://github.com/NaiwaStudio/NaiWa-Verse)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 
 **English** · [简体中文](README.zh-CN.md)
@@ -13,7 +13,7 @@
 
 ## What this is
 
-This repository is **only the wallpaper software**. All 2,262 archived items, the origin chronicle and the provenance ledger live in **[NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)**.
+This repository is **only the wallpaper software**. All 2,262 archived items, the origin chronicle and the provenance ledger live in **[NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse)**.
 
 | Product | Where | Version | What |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ This repository is **only the wallpaper software**. All 2,262 archived items, th
 
 - **Download page (recommended)**: <https://naiwawallpaper.pages.dev/download> — extension zip, Windows x64, Linux x64 and source zip with direct links, sizes, SHA-256 and install steps.
 - Product site: <https://naiwawallpaper.pages.dev/> — live browser preview, desktop-in-use scene and wallpaper wall.
-- Desktop release: [desktop-v0.1.0](https://github.com/Nailong-Studio/NaiWa-Wallpaper/releases/tag/desktop-v0.1.0)
+- Desktop release: [desktop-v0.1.0](https://github.com/NaiwaStudio/NaiWa-Wallpaper/releases/tag/desktop-v0.1.0)
 - Extension: [live preview](https://naiwa-wallpaper.pages.dev/) · [offline zip v1.7.7](https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.7.zip)
 - All assets & provenance: [NaiWa-Verse](https://naiwa-verse.pages.dev/)
 
@@ -40,4 +40,4 @@ cd extension && python3 scripts/build_site.py && python3 scripts/check_page_cont
 
 ## Licence
 
-Code MIT. Wallpapers are selected from [NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse) with per-item provenance cards. NaiWa is a fan re-creation; rights to the original character belong to the original rights holders.
+Code MIT. Wallpapers are selected from [NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse) with per-item provenance cards. NaiWa is a fan re-creation; rights to the original character belong to the original rights holders.

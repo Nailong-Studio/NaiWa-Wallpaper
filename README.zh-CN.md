@@ -4,7 +4,7 @@
 
 [![Landing](https://img.shields.io/badge/landing-naiwawallpaper.pages.dev-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://naiwawallpaper.pages.dev/)
 [![Extension preview](https://img.shields.io/badge/extension%20preview-naiwa--wallpaper.pages.dev-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://naiwa-wallpaper.pages.dev/)
-[![Universe](https://img.shields.io/badge/全部素材-奶蛙宇宙-FFD700?style=for-the-badge)](https://github.com/Nailong-Studio/NaiWa-Verse)
+[![Universe](https://img.shields.io/badge/全部素材-奶蛙宇宙-FFD700?style=for-the-badge)](https://github.com/NaiwaStudio/NaiWa-Verse)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 
 [English](README.md) · **简体中文**
@@ -13,7 +13,7 @@
 
 ## 这是什么
 
-这个仓库只放**壁纸软件**。全部 2262 件藏品、前世今生与全网搜集在姊妹仓库 **[奶蛙宇宙 NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)**；本仓只保留壁纸软件运行所需的 135 张精选壁纸与代码。
+这个仓库只放**壁纸软件**。全部 2262 件藏品、前世今生与全网搜集在姊妹仓库 **[奶蛙宇宙 NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse)**；本仓只保留壁纸软件运行所需的 135 张精选壁纸与代码。
 
 | 产品 | 位置 | 版本 | 说明 |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@
 
 - **下载页（推荐）**：<https://naiwawallpaper.pages.dev/download> —— 插件 zip、Windows x64、Linux x64、源码包四个文件的直链、大小、SHA-256 与安装步骤。
 - 产品首页：<https://naiwawallpaper.pages.dev/>（浏览器插件实拍 / 在线预览、可切换壁纸的桌面运行场景、壁纸墙与灯箱）
-- 桌面端：[desktop-v0.1.0 Release](https://github.com/Nailong-Studio/NaiWa-Wallpaper/releases/tag/desktop-v0.1.0)（Windows 59.1 MB / Linux 57.4 MB 便携包）
+- 桌面端：[desktop-v0.1.0 Release](https://github.com/NaiwaStudio/NaiWa-Wallpaper/releases/tag/desktop-v0.1.0)（Windows 59.1 MB / Linux 57.4 MB 便携包）
 - 浏览器扩展：[在线预览](https://naiwa-wallpaper.pages.dev/) · [离线安装包 v1.7.7 zip](https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.7.zip)（21.0 MB）
 - 全部素材与出处：[奶蛙宇宙 NaiWa-Verse](https://naiwa-verse.pages.dev/)
 
@@ -64,5 +64,5 @@ CI（GitHub Actions）：
 
 ## 素材与授权
 
-- 135 张壁纸从 [奶蛙宇宙 NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse) 精选，逐件来源、作者与许可见宇宙仓各条目登记卡（`.txt`）。
+- 135 张壁纸从 [奶蛙宇宙 NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse) 精选，逐件来源、作者与许可见宇宙仓各条目登记卡（`.txt`）。
 - 程序代码 MIT。奶蛙是网友对「奶龙」的二次创作，角色原型权利归原权利人。

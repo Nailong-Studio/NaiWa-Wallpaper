@@ -4,7 +4,7 @@
 
 **Every new tab, a different frog. 135 wallpapers bundled, zero network required.**
 
-[![Stars](https://img.shields.io/github/stars/Nailong-Studio/NaiWa-Wallpaper?style=for-the-badge&label=Star&color=FFD700&logo=github)](https://github.com/Nailong-Studio/NaiWa-Wallpaper/stargazers)
+[![Stars](https://img.shields.io/github/stars/NaiwaStudio/NaiWa-Wallpaper?style=for-the-badge&label=Star&color=FFD700&logo=github)](https://github.com/NaiwaStudio/NaiWa-Wallpaper/stargazers)
 [![Live preview](https://img.shields.io/badge/live%20preview-naiwa--wallpaper.pages.dev-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://naiwa-wallpaper.pages.dev/)
 [![Download](https://img.shields.io/badge/download-v1.7.7-2ea44f?style=for-the-badge)](https://naiwa-wallpaper.pages.dev/dist/naiwa-wallpaper-v1.7.7.zip)
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-blue?style=for-the-badge)](manifest.json)
@@ -95,7 +95,7 @@ scripts/check_page_contract.py  verifies page contract and package integrity
 ```
 
 Wallpapers come from the asset warehouse
-[NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse).
+[NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse).
 `wallpapers/list.json` records `file`, `thumb`, `title`, `category` and
 dimensions for each entry. The extension never authors art — it only displays it.
 
@@ -120,12 +120,12 @@ photography). The bundled NaiWa pack is read from disk and makes no request.
 
 | Repository | Contents |
 | --- | --- |
-| [NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse) | 奶蛙宇宙：all originals, origin chronicle, provenance ledger |
-| [NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse) | 奶蛙宇宙 · the archive where these wallpapers live |
+| [NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse) | 奶蛙宇宙：all originals, origin chronicle, provenance ledger |
+| [NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse) | 奶蛙宇宙 · the archive where these wallpapers live |
 
 ## Star the frogs
 
-If the NaiWa family made you smile, give the projects a star: [NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse), [NaiWa-Wallpaper](https://github.com/Nailong-Studio/NaiWa-Wallpaper), [naiwa](https://github.com/Nailong-Studio/naiwa), and [naiwa-pixel-stickers](https://github.com/Nailong-Studio/naiwa-pixel-stickers).
+If the NaiWa family made you smile, give the projects a star: [NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse), [NaiWa-Wallpaper](https://github.com/NaiwaStudio/NaiWa-Wallpaper), [naiwa](https://github.com/NaiwaStudio/naiwa), and [naiwa-pixel-stickers](https://github.com/NaiwaStudio/naiwa-pixel-stickers).
 
 Stars are public bookmarks; no payment, no new account.
 

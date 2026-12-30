@@ -15,7 +15,7 @@ cd extension && python3 scripts/build_site.py && python3 scripts/check_page_cont
 - **桌面端**：`desktop/src/`，Avalonia / .NET；更新 `desktop/VERSION` 与 `desktop/CHANGELOG.md`
 - **扩展**：`extension/`；改了壁纸或版本后同步 `extension/manifest.json`、`extension/CHANGELOG.md`、`extension/wallpapers/list.json`
 - **落地页**：`site/index.html`
-- **素材**：不要往本仓提交新素材——全部素材与来源登记请到 [NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)
+- **素材**：不要往本仓提交新素材——全部素材与来源登记请到 [NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse)
 
 ## 规矩
 

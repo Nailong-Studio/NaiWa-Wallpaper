@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-[![Stars](https://img.shields.io/github/stars/Nailong-Studio/NaiWa-Wallpaper?style=for-the-badge&label=Star&color=FFD700&logo=github)](https://github.com/Nailong-Studio/NaiWa-Wallpaper/stargazers)
+[![Stars](https://img.shields.io/github/stars/NaiwaStudio/NaiWa-Wallpaper?style=for-the-badge&label=Star&color=FFD700&logo=github)](https://github.com/NaiwaStudio/NaiWa-Wallpaper/stargazers)
 
 > **本扩展的唯一职责，是在你每次打开新标签页、准备逃避工作的那一秒，递上一只奶蛙。**
 >
@@ -11,8 +11,8 @@
 
 把浏览器新标签页改造成每日壁纸：大时钟、问候语、聚合搜索，一键收藏与下载。默认主题为内置的「奶蛙」图包，打开即显，离线可用。断网也能继续换壁纸。
 
-> 本仓库是 **NaiWa Studio**（GitHub 组织 `Nailong-Studio`）的壁纸扩展。
-> 素材统一由奶蛙宇宙 **[Nailong-Studio/NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)** 供货（`4k/` 与 `hd/`），
+> 本仓库是 **NaiWa Studio**（GitHub 组织 `NaiwaStudio`）的壁纸扩展。
+> 素材统一由奶蛙宇宙 **[NaiwaStudio/NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse)** 供货（`4k/` 与 `hd/`），
 > 中文语义命名 + 同名 `.txt` 档案。想换图或提新图，去库房办手续，不要在这里私自动工。
 
 ![奶蛙壁纸 · 新标签页预览](preview/newtab-desktop.png)
@@ -67,7 +67,7 @@
 └── icons/               # 插件图标 16/48/128
 ```
 
-`wallpapers/` 中的文件来自奶蛙宇宙 [NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse)：`classic/`、`hd/`、`4k/`、`art/`、`frames/`、`emotes/`、`mobile/`。
+`wallpapers/` 中的文件来自奶蛙宇宙 [NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse)：`classic/`、`hd/`、`4k/`、`art/`、`frames/`、`emotes/`、`mobile/`。
 
 `wallpapers/list.json` 记录每张图的 `file` / `thumb` / `title` / `category` / 尺寸。换图只需同步素材仓库对应文件，再重新生成清单。插件不自行生产素材，只负责陈列。
 
@@ -84,17 +84,17 @@
 
 | 仓库 | 内容 |
 |---|---|
-| [Nailong-Studio/NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse) | 奶蛙宇宙：全部奶蛙馆藏、前世今生与全网搜集 |
-| [Nailong-Studio/NaiWa-Verse](https://github.com/Nailong-Studio/NaiWa-Verse) | 奶蛙宇宙 · 全部素材、前世今生与全网搜集 |
+| [NaiwaStudio/NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse) | 奶蛙宇宙：全部奶蛙馆藏、前世今生与全网搜集 |
+| [NaiwaStudio/NaiWa-Verse](https://github.com/NaiwaStudio/NaiWa-Verse) | 奶蛙宇宙 · 全部素材、前世今生与全网搜集 |
 
 ## 六、已知说明
 
 - 首次安装后 Bing 每日精选需联网拉取一次列表；失败会自动退到随机美图或渐变壁纸，不会让你对着空白页发呆。
 - 「上传本地图片」以 DataURL 形式存于本地存储；图片过大（>10MB）时加载会稍慢，属于正常的物理规律。
 
-## 给五个奶蛙项目点 Star
+## 给四个奶蛙项目点 Star
 
-如果奶蛙系列让你笑了一下，去 GitHub 给几个项目各点一颗 Star：[奶蛙宇宙](https://github.com/Nailong-Studio/NaiWa-Verse)、[奶蛙壁纸](https://github.com/Nailong-Studio/NaiWa-Wallpaper)、[像素游戏](https://github.com/Nailong-Studio/naiwa)、[像素表情技能](https://github.com/Nailong-Studio/naiwa-pixel-stickers)。
+如果奶蛙系列让你笑了一下，去 GitHub 给几个项目各点一颗 Star：[奶蛙宇宙](https://github.com/NaiwaStudio/NaiWa-Verse)、[奶蛙壁纸](https://github.com/NaiwaStudio/NaiWa-Wallpaper)、[像素游戏](https://github.com/NaiwaStudio/naiwa)、[像素表情技能](https://github.com/NaiwaStudio/naiwa-pixel-stickers)。
 
 Star 是公开的收藏，不用打赏，也不用注册新账号。
 
