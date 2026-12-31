@@ -19,8 +19,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Build preview page and package
@@ -30,7 +30,7 @@ jobs:
         working-directory: extension
         run: python3 scripts/check_page_contract.py
       - name: Publish extension preview to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           wranglerVersion: "4.177.0"
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
