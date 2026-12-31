@@ -30,6 +30,6 @@ jobs:
         working-directory: extension
         run: python3 scripts/check_page_contract.py
       - name: Install visual regression deps
-        run: python3 -m pip install pillow playwright && python3 -m playwright install --with-deps chromium
+        run: python3 -m pip install pillow playwright==1.66.1 && python3 -m playwright install --with-deps chromium
       - name: Landing visual regression & offline shell
         run: python3 scripts/site_qa.py

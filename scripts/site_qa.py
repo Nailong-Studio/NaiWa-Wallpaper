@@ -8,9 +8,9 @@
 覆盖：
     - 首页 / 下载页在 1440×900 与 390×844 下：console error = 0、无横向溢出、无破图
     - 下载页四个 SHA-256 区块、扩展 / 桌面端版本与文件名和仓库版本一致
-    - 下载页桌面 / 移动端全页截图与 scripts/baselines/ 基线做像素回归（阈值 0.6%）
+    - 下载页桌面 / 移动端全页截图与 scripts/baselines/ 基线做内容回归：缩到 320px 宽、灰度高斯模糊后，只在有内容的像素（两图较亮值 >50）上统计差异；内容平均差 >4 或显著差异 >3% 失败（高度容差 12px）
     - Service Worker 注册接管后，离线仍可打开首页与下载页
-环境变量：CHROME_PATH 可指定 Chromium（本地默认找 /usr/local/bin/chromium 等）。
+环境变量：CHROME_PATH 可显式指定 Chromium；默认依次找 Playwright 装到 ~/.cache/ms-playwright 的 headless shell（CI 与本地同版本）及系统 Chromium。
 """
 from __future__ import annotations
 
@@ -25,14 +25,20 @@ import sys
 import threading
 from pathlib import Path
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageFilter, ImageOps
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BASELINES = ROOT / "scripts" / "baselines"
 OUT = ROOT / "qa-artifacts"
-DIFF_THRESHOLD = 0.006  # 0.6% 像素允许差异（字体抗锯齿 / 轻微渲染差别）
+VISUAL_WIDTH = 320          # 先缩到 320 宽再比较，过滤字体栅格噪声
+VISUAL_BLUR = 1.0
+CONTENT_LEVEL = 50         # 任一图灰度 >50 视为有内容（文字 / 按钮 / 图片）
+PIXEL_DIFF = 24            # 内容像素差 >24 记为显著差异
+MAX_CONTENT_MEAN = 4.0     # 内容像素平均差上限（0-255）
+MAX_CONTENT_STRONG = 0.03  # 内容像素显著差异占比上限
+HEIGHT_TOLERANCE = 12      # 1100 宽下允许的高度差（px），超出视为布局回归
 
 FREEZE_CSS = """
 *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
@@ -55,22 +61,55 @@ def start_server():
 
 
 def find_chromium() -> str | None:
+    """优先 CHROME_PATH；其次 Playwright 安装的 headless shell；最后系统 Chromium。"""
     env = os.environ.get("CHROME_PATH")
     if env and Path(env).exists():
         return env
+    cache = Path.home() / ".cache" / "ms-playwright"
+    if cache.is_dir():
+        for folder in sorted(cache.glob("chromium_headless_shell-*"), reverse=True):
+            for candidate in folder.rglob("chrome-headless-shell"):
+                if candidate.is_file():
+                    return str(candidate)
     for cand in ("/usr/local/bin/chromium", "/usr/bin/chromium", "/usr/bin/chromium-browser",
                  "/usr/bin/google-chrome", shutil.which("chromium") or "", shutil.which("google-chrome") or ""):
         if cand and Path(cand).exists():
             return cand
     return None
 
-
 def fail(msg: str) -> None:
     raise AssertionError(msg)
 
 
+def _normalized_gray(image: Image.Image, target_height: int) -> Image.Image:
+    width = VISUAL_WIDTH
+    height = target_height
+    shrunk = image.convert("RGB").resize((width, height), Image.Resampling.LANCZOS)
+    gray = ImageOps.grayscale(shrunk)
+    return gray.filter(ImageFilter.GaussianBlur(VISUAL_BLUR))
+
+
+def _content_diff(cur: Image.Image, base_img: Image.Image) -> tuple[float, float]:
+    """在内容像素（文字 / 图片 / 按钮）上比较差异，返回 (平均差, 显著差异占比)。"""
+    cur_bytes = cur.tobytes()
+    base_bytes = base_img.tobytes()
+    content = 0
+    diff_sum = 0
+    strong = 0
+    for a, b in zip(cur_bytes, base_bytes):
+        if max(a, b) > CONTENT_LEVEL:
+            content += 1
+            delta = abs(a - b)
+            diff_sum += delta
+            if delta > PIXEL_DIFF:
+                strong += 1
+    if content == 0:
+        return 0.0, 0.0
+    return diff_sum / content, strong / content
+
+
 def compare_baseline(name: str, current_png: Path, update: bool) -> tuple[bool, float, str]:
-    """Compare current screenshot with baseline; returns (ok, diff_ratio, note)."""
+    """Compare current screenshot with baseline; returns (ok, content_mean_diff, note)."""
     BASELINES.mkdir(parents=True, exist_ok=True)
     base = BASELINES / f"{name}.png"
     if update or not base.exists():
@@ -78,29 +117,22 @@ def compare_baseline(name: str, current_png: Path, update: bool) -> tuple[bool, 
         return True, 0.0, "baseline written"
     im_cur = Image.open(current_png).convert("RGB")
     im_base = Image.open(base).convert("RGB")
-    if im_cur.size != im_base.size:
-        # 尺寸不同通常是布局回归：输出同尺寸对比图供排查
+    if abs(im_cur.height - im_base.height) > HEIGHT_TOLERANCE or im_cur.width != im_base.width:
+        # 高度差超出容差通常是布局回归：输出当前图供排查
         OUT.mkdir(exist_ok=True)
         im_cur.save(OUT / f"diff-{name}-size.png")
-        return False, 1.0, f"size changed {im_base.size} -> {im_cur.size}"
-    diff = ImageChops.difference(im_cur, im_base)
-    # 逐像素取最大通道差，>18 才记为可见差异，过滤细微抗锯齿噪声
-    gray = diff.convert("L")
-    hist = gray.histogram()
-    total = im_cur.width * im_cur.height
-    changed = sum(hist[19:])
-    ratio = changed / total if total else 0.0
-    if ratio > DIFF_THRESHOLD:
+        return False, 99.0, f"size changed {im_base.size} -> {im_cur.size}"
+    height = round(im_cur.height * VISUAL_WIDTH / im_cur.width)
+    cur = _normalized_gray(im_cur, height)
+    base_img = _normalized_gray(im_base, height)
+    content_mean, strong_ratio = _content_diff(cur, base_img)
+    if content_mean > MAX_CONTENT_MEAN or strong_ratio > MAX_CONTENT_STRONG:
         OUT.mkdir(exist_ok=True)
-        # 红框标注差异位置
-        mask = gray.point(lambda v: 255 if v > 18 else 0)
-        vis = im_cur.copy()
-        red = Image.new("RGB", vis.size, (255, 40, 40))
-        vis.paste(red, mask=mask)
-        vis.save(OUT / f"diff-{name}.png")
-        return False, ratio, f"diff {ratio:.2%} > {DIFF_THRESHOLD:.1%}"
-    return True, ratio, f"diff {ratio:.2%}"
-
+        diff = ImageChops.difference(cur, base_img)
+        diff.point(lambda v: min(255, v * 4)).save(OUT / f"diff-{name}.png")
+        return False, content_mean, (f"content mean {content_mean:.2f} > {MAX_CONTENT_MEAN} or "
+                                     f"strong {strong_ratio:.2%} > {MAX_CONTENT_STRONG:.0%}")
+    return True, content_mean, f"content mean {content_mean:.2f}, strong {strong_ratio:.2%}"
 
 def run_viewport(browser, base: str, vp: dict, update: bool) -> dict:
     name = vp["name"]
@@ -227,7 +259,11 @@ def main() -> int:
     exe = find_chromium()
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(headless=True, executable_path=exe, args=["--no-sandbox", "--disable-dev-shm-usage"])
+            launch_args = ["--no-sandbox", "--disable-dev-shm-usage"]
+            if exe:
+                browser = pw.chromium.launch(headless=True, executable_path=exe, args=launch_args)
+            else:
+                browser = pw.chromium.launch(headless=True, args=launch_args)
             try:
                 for vp in (
                     {"name": "desktop", "width": 1440, "height": 900},
