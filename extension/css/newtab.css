@@ -44,6 +44,14 @@ body {
 }
 /* 渐变壁纸无「内容区」概念，直接铺满 */
 .bg.grad::after { background-size: cover; animation: none; }
+/* 渐进加载：先铺缩略图（模糊满屏），原图就绪后去掉 .preview 平滑变清晰 */
+.bg::after { transition: filter .5s ease; }
+.bg.preview::after {
+  background-size: cover;
+  filter: blur(20px) brightness(.88) saturate(1.08);
+  transform: scale(1.06);
+  animation: none;
+}
 
 .motion-decor {
   position: fixed;

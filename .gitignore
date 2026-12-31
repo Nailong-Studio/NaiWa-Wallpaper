@@ -7,3 +7,6 @@ Thumbs.db
 # 扩展构建产物（由 extension/scripts/build_site.py 生成）
 extension/dist/
 extension/index.html
+
+# 本地 QA 产物
+qa-artifacts/

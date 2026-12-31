@@ -21,11 +21,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Repo gate
-        run: python3 scripts/check_repo.py
       - name: Build extension preview page and package
         working-directory: extension
         run: python3 scripts/build_site.py
+      - name: Repo gate
+        run: python3 scripts/check_repo.py
       - name: Extension page contract
         working-directory: extension
         run: python3 scripts/check_page_contract.py
+      - name: Install visual regression deps
+        run: python3 -m pip install pillow playwright && python3 -m playwright install --with-deps chromium
+      - name: Landing visual regression & offline shell
+        run: python3 scripts/site_qa.py

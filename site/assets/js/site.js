@@ -247,7 +247,15 @@
     initLenisScroll();
     syncMotionBtn();
     initNav(); initReveal(); bindTilt(document); initLiveFrame(); initDeskClock(); initDeskSwitch(); initCopy(); initWall();
+    initSW();
     document.documentElement.classList.add('nw-ready');
+  }
+  // 离线壳：Service Worker 只在 https / localhost 注册，失败静默；缓存站点壳与已看过的图片
+  function initSW(){
+    if(!('serviceWorker' in navigator)) return;
+    var ok = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if(!ok) return;
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -55,6 +55,13 @@ require(bool(re.match(r"^\d+\.\d+\.\d+$", version)),
 # --- version agreement -------------------------------------------------------
 require(f"## v{version}" in changelog, f"CHANGELOG.md has no entry for v{version}")
 require('id="ver"' in html, "version placeholder missing from the page")
+require(f'id="ver">{version}<' in html,
+        f"newtab.html fallback version must be {version} (chrome.runtime-less preview shows it)")
+require(".bg.preview::after" in css, "progressive preview style missing from newtab.css")
+require("applySeq" in newtab_js and "hasPreview" in newtab_js,
+        "progressive thumbnail loading (applySeq / hasPreview) missing from newtab.js")
+require("syncCategoryCounts" in newtab_js,
+        "category counts should be derived from wallpapers/list.json")
 # The preview has no chrome.runtime, so the shipped page must carry the real
 # version or it will display whatever was hard-coded when the file was written.
 built = ROOT / "index.html"
@@ -77,6 +84,14 @@ for item in items:
 for required_category in ("desktop", "vertical", "square", "4k"):
     require(by_category.get(required_category, 0) > 0,
             f"category {required_category} is empty")
+
+for cat, count in by_category.items():
+    require(f'data-cat="{cat}">' in html,
+            f"category option {cat!r} missing data-cat marker")
+    require(re.search(rf'data-cat="{re.escape(cat)}">[^<]*?· {count} 张', html) is not None,
+            f"category option {cat!r} static count should be {count}")
+require(re.search(r'data-cat="all">[^<]*?· 135 张', html) is not None,
+        "all-wallpapers option static count should be 135")
 
 # --- page contract -----------------------------------------------------------
 require('class="motion-decor"' in html, "motion decoration layer is missing")
@@ -169,6 +184,11 @@ if zip_paths:
     if landing_download.exists():
         require(digest in read(landing_download),
                 "site/download.html extension SHA-256 does not match the built package")
+
+for fn in ("README.md", "README.zh-CN.md"):
+    rd = read(ROOT / fn)
+    require(f"naiwa-wallpaper-v{version}.zip" in rd,
+            f"extension/{fn} should link the v{version} zip")
 
 if problems:
     for problem in problems:

@@ -38,11 +38,24 @@ async function init() {
     // 内置壁纸随扩展打包，读本地清单即可，不必先闪一帧「离线渐变」再换图。
     // 清单读不到时才退到渐变兜底。
     naiwaCache = await fetchNaiwaList();
+    syncCategoryCounts();
     if (!naiwaCache.length) pickGradient();
   } else {
     pickGradient(); // 网络壁纸加载前先铺一层渐变，避免一片空白
   }
   await refresh(false);
+}
+
+// 分类下拉的数量从实际清单计算，避免清单精简后静态文案再次漂移
+function syncCategoryCounts() {
+  if (!Array.isArray(naiwaCache) || !naiwaCache.length) return;
+  const counts = { all: naiwaCache.length };
+  naiwaCache.forEach(it => { counts[it.category] = (counts[it.category] || 0) + 1; });
+  const names = { all: '奶蛙全部', desktop: '桌面横屏', vertical: '手机竖屏', square: '方形大图', '4k': '4K 巨幕' };
+  document.querySelectorAll('#naiwa-cat option').forEach(opt => {
+    const cat = opt.dataset.cat || opt.value;
+    if (counts[cat] != null) opt.textContent = `${names[cat] || cat} · ${counts[cat]} 张`;
+  });
 }
 
 /* ---------------- 背景应用（串行队列，防止交叉错位） ---------------- */
@@ -68,21 +81,24 @@ function swapBg(back, front, instant) {
   front.classList.remove('show');
 }
 
-// 应用一张壁纸：等图片就绪后交叉淡入；返回 Promise，队列据此串行化
+// 应用一张壁纸：有缩略图时先模糊垫底（渐进加载），原图就绪后再变清晰。
+// 返回 Promise，队列据此串行化；原图异步补全，不阻塞用户连续点「换一张」。
+let applySeq = 0;
 function applyCurrent(item, instant = false) {
   return new Promise(resolve => {
     if (!item) return resolve();
+    const seq = ++applySeq;
     const back = bgEls[1 - bgFront];
     const front = bgEls[bgFront];
-    const paint = el => {
+    const paint = (el, src, preview) => {
       el.classList.toggle('grad', !!item.css);
-      el.style.setProperty('--img', item.css || `url("${item.url}")`);
+      el.classList.toggle('preview', !!preview);
+      el.style.setProperty('--img', item.css || `url("${src}")`);
     };
     let settled = false;
     const finish = () => {
       if (settled) return resolve();
       settled = true;
-      if (item.css || item.url) paint(back);
       swapBg(back, front, instant);
       bgFront = 1 - bgFront;
 
@@ -93,22 +109,52 @@ function applyCurrent(item, instant = false) {
     };
 
     if (item.css) {
+      paint(back, '', false); finish(); return;
+    }
+    if (!item.url) { finish(); return; }
+    const hasPreview = !!(item.thumb && item.thumb !== item.url);
+    if (hasPreview) {
+      // 先用缩略图完成首屏切换：模糊但立即出图，不空白
+      paint(back, item.thumb, true);
       finish();
-    } else if (item.url) {
-      const img = new Image();
-      img.onload = finish;
-      img.onerror = () => {
-        finish();
-        if (!instant && item.source !== 'gradient') {
+      const full = new Image();
+      full.onload = () => {
+        if (seq !== applySeq) return;
+        paint(back, item.url, false);
+      };
+      full.onerror = () => {
+        if (seq !== applySeq) return;
+        // 内置壁纸原图异常时保留模糊缩略图，不退回渐变；网络图源按旧逻辑兜底
+        if (!instant && item.source !== 'gradient' && item.source !== 'naiwa') {
           current = pickGradientItem();
           saveAndApply();
         }
       };
-      img.src = item.url;
-      setTimeout(() => { if (!img.complete) finish(); }, 8000); // 网络过慢时也先切过去
-    } else {
-      finish();
+      full.src = item.url;
+      return;
     }
+    const img = new Image();
+    let done = false;
+    const onReady = () => {
+      if (done) return;
+      done = true;
+      if (seq !== applySeq) return resolve();
+      paint(back, item.url, false); finish();
+    };
+    img.onload = onReady;
+    img.onerror = () => {
+      if (done) return;
+      done = true;
+      if (seq !== applySeq) return resolve();
+      // 原图失败也先切过去（旧行为），再按来源决定是否退到渐变
+      paint(back, item.url, false); finish();
+      if (!instant && item.source !== 'gradient') {
+        current = pickGradientItem();
+        saveAndApply();
+      }
+    };
+    img.src = item.url;
+    setTimeout(() => { if (!img.complete && !done) onReady(); }, 8000);
   });
 }
 
@@ -164,6 +210,7 @@ async function refreshInner(force = false) {
 
   if (settings.source === 'naiwa') {
     if (!naiwaCache) naiwaCache = await fetchNaiwaList();
+    syncCategoryCounts();
     if (!naiwaCache.length) {
       if (current) return reapply();
       return pickGradient();

@@ -51,7 +51,8 @@ def main() -> int:
         "desktop/README.md",
         "extension/manifest.json", "extension/newtab.html", "extension/wallpapers/list.json",
         "extension/scripts/build_site.py", "extension/scripts/check_page_contract.py",
-        "site/index.html",
+        "site/index.html", "site/sw.js", "site/_headers",
+        "scripts/site_qa.py", "scripts/baselines/download-desktop.png", "scripts/baselines/download-mobile.png",
         ".github/workflows/check.yml", ".github/workflows/landing.yml", ".github/workflows/extension.yml",
     ]
     for f in required:
@@ -75,8 +76,38 @@ def main() -> int:
     fail(p, f"v{ext_ver}" in (ROOT / "extension/CHANGELOG.md").read_text(encoding="utf-8"),
          f"extension CHANGELOG missing v{ext_ver}")
     desk_ver = (ROOT / "desktop/VERSION").read_text(encoding="utf-8").strip()
-    fail(p, f"## {desk_ver}" in (ROOT / "desktop/CHANGELOG.md").read_text(encoding="utf-8"),
-         f"desktop CHANGELOG missing ## {desk_ver}")
+    desk_changelog = (ROOT / "desktop/CHANGELOG.md").read_text(encoding="utf-8")
+    fail(p, f"## {desk_ver}" in desk_changelog, f"desktop CHANGELOG missing ## {desk_ver}")
+
+    # 桌面端 / 扩展 / 站点：版本号、首个变更日志标题、README 表格三处必须一致
+    sw_src = (ROOT / "site/sw.js").read_text(encoding="utf-8") if (ROOT / "site/sw.js").exists() else ""
+    fail(p, f"const VERSION = 'nw-site-{ver}'" in sw_src,
+         f"site/sw.js VERSION must be nw-site-{ver}")
+    fail(p, "serviceWorker.register('sw.js')" in (ROOT / "site/assets/js/site.js").read_text(encoding="utf-8"),
+         "site/assets/js/site.js should register sw.js")
+    versions = [
+        ("site", ver, (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")),
+        ("extension", f"v{ext_ver}", (ROOT / "extension/CHANGELOG.md").read_text(encoding="utf-8")),
+        ("desktop", desk_ver, desk_changelog),
+    ]
+    for label, cur, log in versions:
+        first = next((line.strip() for line in log.splitlines() if line.startswith("## ")), "")
+        pat = re.compile(r"^## " + re.escape(cur) + r"（\d{4}-\d{2}-\d{2}）")
+        fail(p, bool(pat.match(first)), f"{label} CHANGELOG first heading should be '## {cur}（YYYY-MM-DD）', got {first!r}")
+    desk_num = desk_ver.lstrip("v")
+    csproj = (ROOT / "desktop/src/NaiWaWallpaper.csproj").read_text(encoding="utf-8")
+    fail(p, f"<Version>{desk_num}</Version>" in csproj,
+         f"desktop csproj <Version> must be {desk_num}")
+    desk_readme = (ROOT / "desktop/README.md").read_text(encoding="utf-8")
+    fail(p, f"`{desk_ver}`" in desk_readme, f"desktop/README.md should mention {desk_ver}")
+    for fn in ("README.md", "README.zh-CN.md"):
+        rd = (ROOT / fn).read_text(encoding="utf-8")
+        rows = {"site/": ver, "extension/": f"v{ext_ver}", "desktop/": desk_ver}
+        for needle, want in rows.items():
+            line = next((ln for ln in rd.splitlines() if "|" in ln and f"`{needle}`" in ln), "")
+            fail(p, want in line, f"{fn} table row for {needle} should show {want}")
+        fail(p, f"naiwa-wallpaper-v{ext_ver}.zip" in rd,
+             f"{fn} should link the v{ext_ver} extension zip")
 
     p = rep.section("extension inventory")
     wl = json.loads((ROOT / "extension/wallpapers/list.json").read_text(encoding="utf-8"))
@@ -134,6 +165,16 @@ def main() -> int:
         fail(p, needle in download, f"site/download.html missing {needle!r}")
     shas = re.findall(r"\b[0-9a-f]{64}\b", download)
     fail(p, len(shas) >= 4, f"site/download.html should list at least 4 SHA-256 digests, got {len(shas)}")
+    # 站点副本 site/dist 只能留当前版本的扩展 zip，且内容与 extension/dist 构建产物一致
+    if (ROOT / "extension/dist").exists():
+        built = sorted((ROOT / "extension/dist").glob("naiwa-wallpaper-v*.zip"))
+        mirror = sorted((ROOT / "site/dist").glob("*.zip")) if (ROOT / "site/dist").exists() else []
+        fail(p, [x.name for x in mirror] == [f"naiwa-wallpaper-v{ext_ver}.zip"],
+             f"site/dist should contain only naiwa-wallpaper-v{ext_ver}.zip, got {[x.name for x in mirror]}")
+        if built and mirror:
+            import hashlib
+            fail(p, hashlib.sha256(built[0].read_bytes()).hexdigest() == hashlib.sha256(mirror[0].read_bytes()).hexdigest(),
+                 "site/dist extension zip is out of date with extension/dist build")
 
     wall_json = json.loads((site_dir / "assets/wallpapers.json").read_text(encoding="utf-8"))
     fail(p, len(wall_json) == 18, f"site wallpapers.json expected 18 preview items, got {len(wall_json)}")

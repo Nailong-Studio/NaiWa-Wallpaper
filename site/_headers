@@ -6,3 +6,5 @@
   Cache-Control: public, max-age=604800
 /download
   Cache-Control: public, max-age=0, must-revalidate
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
