@@ -52,8 +52,10 @@
 ## 本地校验与构建
 
 ```bash
+python3 -m pip install -r requirements-dev.txt && python3 -m playwright install chromium
 python3 scripts/check_repo.py
-cd extension && python3 scripts/build_site.py && python3 scripts/check_page_contract.py
+cd extension && python3 scripts/build_site.py && python3 scripts/check_page_contract.py && cd ..
+python3 scripts/site_qa.py
 ```
 
 CI（GitHub Actions）：

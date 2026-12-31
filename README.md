@@ -34,8 +34,10 @@ This repository is **only the wallpaper software**. All 2,262 archived items, th
 ## Verify / build locally
 
 ```bash
+python3 -m pip install -r requirements-dev.txt && python3 -m playwright install chromium
 python3 scripts/check_repo.py
-cd extension && python3 scripts/build_site.py && python3 scripts/check_page_contract.py
+cd extension && python3 scripts/build_site.py && python3 scripts/check_page_contract.py && cd ..
+python3 scripts/site_qa.py
 ```
 
 ## Licence
