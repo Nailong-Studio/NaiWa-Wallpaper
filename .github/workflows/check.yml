@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: wallpaper-check
+  group: wallpaper-check-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
