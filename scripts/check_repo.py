@@ -52,7 +52,7 @@ def main() -> int:
         "extension/manifest.json", "extension/newtab.html", "extension/wallpapers/list.json",
         "extension/scripts/build_site.py", "extension/scripts/check_page_contract.py",
         "site/index.html", "site/sw.js", "site/_headers",
-        "scripts/site_qa.py", "scripts/baselines/download-desktop.png", "scripts/baselines/download-mobile.png",
+        "scripts/site_qa.py", "scripts/extension_qa.py", "scripts/baselines/download-desktop.png", "scripts/baselines/download-mobile.png",
         ".github/workflows/check.yml", ".github/workflows/landing.yml", ".github/workflows/extension.yml",
     ]
     for f in required:

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>新标签页</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/newtab.css">
 </head>
 <body>
@@ -62,25 +63,25 @@
       <span class="credit-text" id="credit"></span>
     </div>
     <div class="actions">
-      <button id="btn-fav" class="act" title="收藏壁纸 (F)">
+      <button id="btn-fav" class="act" type="button" title="收藏壁纸 (F)" aria-label="收藏壁纸">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
       </button>
-      <button id="btn-download" class="act" title="下载壁纸 (D)">
+      <button id="btn-download" class="act" type="button" title="下载壁纸 (D)" aria-label="下载壁纸">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
       </button>
-      <button id="btn-next" class="act" title="换一张 (空格)">
+      <button id="btn-next" class="act" type="button" title="换一张 (空格)" aria-label="换一张壁纸">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"></path></svg>
       </button>
-      <button id="btn-settings" class="act" title="设置 (S)">
+      <button id="btn-settings" class="act" type="button" title="设置 (S)" aria-label="打开设置" aria-controls="panel" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
       </button>
     </div>
   </footer>
 
-  <aside id="panel" class="panel">
+  <aside id="panel" class="panel" aria-label="设置" aria-hidden="true" inert>
     <div class="panel-head">
       <span class="panel-title">设置</span>
-      <button id="btn-close" class="act small" title="关闭">
+      <button id="btn-close" class="act small" type="button" title="关闭" aria-label="关闭设置">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
@@ -106,7 +107,7 @@
             <option value="4k" data-cat="4k">4K 巨幕 · 2 张</option>
           </select>
         </div>
-        <button id="btn-upload" class="ghost-btn">上传本地图片…</button>
+        <button id="btn-upload" class="ghost-btn" type="button">上传本地图片…</button>
         <input id="file-input" type="file" accept="image/*" hidden>
       </section>
 
@@ -126,12 +127,12 @@
         <div id="fav-empty" class="fav-empty">还没有收藏，看到喜欢的壁纸点 ♥ 收起来</div>
       </section>
 
-      <button id="btn-reset" class="ghost-btn danger">恢复默认设置</button>
+      <button id="btn-reset" class="ghost-btn danger" type="button">恢复默认设置</button>
     </div>
 
     <div class="panel-foot">
       快捷键：空格 / 双击空白 换一张 · F 收藏 · D 下载 · S 设置<br>
-      奶蛙壁纸 v<span id="ver">1.7.8</span>
+      奶蛙壁纸 v<span id="ver">1.7.9</span>
     </div>
   </aside>
 

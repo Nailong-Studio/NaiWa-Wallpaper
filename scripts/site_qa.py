@@ -25,7 +25,7 @@ import sys
 import threading
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageFilter, ImageOps, ImageStat
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,22 +90,22 @@ def _normalized_gray(image: Image.Image, target_height: int) -> Image.Image:
 
 
 def _content_diff(cur: Image.Image, base_img: Image.Image) -> tuple[float, float]:
-    """在内容像素（文字 / 图片 / 按钮）上比较差异，返回 (平均差, 显著差异占比)。"""
-    cur_bytes = cur.tobytes()
-    base_bytes = base_img.tobytes()
-    content = 0
-    diff_sum = 0
-    strong = 0
-    for a, b in zip(cur_bytes, base_bytes):
-        if max(a, b) > CONTENT_LEVEL:
-            content += 1
-            delta = abs(a - b)
-            diff_sum += delta
-            if delta > PIXEL_DIFF:
-                strong += 1
+    """在内容像素（文字 / 图片 / 按钮）上比较差异，返回 (平均差, 显著差异占比)。
+
+    用 Pillow 的 point/histogram/ImageStat 在 C 层完成掩码统计，语义与逐像素
+    扫描一致（仅统计 max(cur, base) > CONTENT_LEVEL 的像素），但不需要 Python 循环。
+    """
+    content_mask = ImageChops.lighter(cur, base_img).point(
+        lambda v: 255 if v > CONTENT_LEVEL else 0
+    )
+    content = content_mask.histogram()[255]
     if content == 0:
         return 0.0, 0.0
-    return diff_sum / content, strong / content
+    diff = ImageChops.difference(cur, base_img)
+    stats = ImageStat.Stat(diff, content_mask)
+    strong_mask = diff.point(lambda v: 255 if v > PIXEL_DIFF else 0)
+    strong = ImageStat.Stat(strong_mask, content_mask).sum[0] / 255
+    return stats.sum[0] / content, strong / content
 
 
 def compare_baseline(name: str, current_png: Path, update: bool) -> tuple[bool, float, str]:

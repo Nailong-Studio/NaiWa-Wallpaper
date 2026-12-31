@@ -33,6 +33,8 @@ jobs:
         run: python3 -m pip install -r requirements-dev.txt && python3 -m playwright install --with-deps chromium
       - name: Landing visual regression & offline shell
         run: python3 scripts/site_qa.py
+      - name: Extension preview interaction QA
+        run: python3 scripts/extension_qa.py
       - name: Upload QA artifacts on failure
         if: failure()
         uses: actions/upload-artifact@v7

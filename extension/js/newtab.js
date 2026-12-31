@@ -16,13 +16,14 @@ let picsumCache = null;
 let naiwaCache = null;
 
 const absUrl = p => new URL(p, location.href).href;
+const cssUrl = src => 'url("' + String(src).replace(/[\r\n\f]/g, '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '")';
 
 /* ---------------- 启动 ---------------- */
 
 async function init() {
-  settings = { ...DEFAULT_SETTINGS, ...(await store.get('nw:settings') || {}) };
-  current = await store.get('nw:current');
-  favs = (await store.get('nw:favs')) || [];
+  settings = { ...DEFAULT_SETTINGS, ...((await store.get('nw:settings').catch(() => null)) || {}) };
+  current = await store.get('nw:current').catch(() => null);
+  favs = (await store.get('nw:favs').catch(() => null)) || [];
 
   renderClock();
   setInterval(renderClock, 1000);
@@ -44,6 +45,13 @@ async function init() {
     pickGradient(); // 网络壁纸加载前先铺一层渐变，避免一片空白
   }
   await refresh(false);
+  setInterval(maybeAutoSwitch, 30000);
+}
+
+function maybeAutoSwitch() {
+  if (document.hidden || !settings.autoSwitch || !current) return;
+  if (Date.now() - (current.updatedAt || 0) < settings.autoSwitch * 60000) return;
+  refresh(false);
 }
 
 // 分类下拉的数量从实际清单计算，避免清单精简后静态文案再次漂移
@@ -93,7 +101,7 @@ function applyCurrent(item, instant = false) {
     const paint = (el, src, preview) => {
       el.classList.toggle('grad', !!item.css);
       el.classList.toggle('preview', !!preview);
-      el.style.setProperty('--img', item.css || `url("${src}")`);
+      el.style.setProperty('--img', item.css || cssUrl(src));
     };
     let settled = false;
     const finish = () => {
@@ -168,20 +176,23 @@ function saveAndApply() {
   if (!current) return reapply();
   const snapshot = current;
   return queueApply(async () => {
-    await store.set({ 'nw:current': snapshot });
+    try { await store.set({ 'nw:current': snapshot }); }
+    catch (e) { toast('保存失败：存储空间不足，本次仅临时生效'); }
     await applyCurrent(snapshot);
   });
 }
 
 /* ---------------- 壁纸调度 ---------------- */
 
+let refreshTicket = 0;
 async function refresh(force = false) {
+  const ticket = ++refreshTicket;
   const nextBtn = $('#btn-next');
   nextBtn.classList.add('spinning');
   try {
     await refreshInner(force);
   } finally {
-    nextBtn.classList.remove('spinning');
+    if (ticket === refreshTicket) nextBtn.classList.remove('spinning');
   }
 }
 
@@ -190,8 +201,8 @@ async function refreshInner(force = false) {
     (!current || Date.now() - (current.updatedAt || 0) > settings.autoSwitch * 60000);
 
   if (settings.source === 'custom') {
-    if (!settings.customUrl) {
-      if (!force) toast('请先在设置里填写图片链接');
+    if (!/^https?:\/\//i.test(settings.customUrl)) {
+      if (!force) toast('请先在设置里填写以 http(s):// 开头的图片链接');
       if (!current) pickGradient();
       return;
     }
@@ -360,7 +371,8 @@ async function toggleFav() {
     });
     toast('已收藏 ♥');
   }
-  await store.set({ 'nw:favs': favs });
+  try { await store.set({ 'nw:favs': favs }); }
+  catch (e) { toast('收藏保存失败：存储空间不足'); }
   updateFavButton();
   renderFavGrid();
 }
@@ -376,23 +388,32 @@ function renderFavGrid() {
     img.src = f.thumb || f.url;
     img.loading = 'lazy';
     img.onerror = () => { item.remove(); };
-    const del = document.createElement('button');
-    del.className = 'fav-del';
-    del.textContent = '×';
-    del.title = '移除';
-    del.addEventListener('click', async e => {
-      e.stopPropagation();
-      favs = favs.filter(x => x.url !== f.url);
-      await store.set({ 'nw:favs': favs });
-      updateFavButton();
-      renderFavGrid();
-    });
-    item.append(img, del);
-    item.addEventListener('click', () => {
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'fav-open';
+    open.title = `应用收藏：${f.title || '壁纸'}`;
+    open.setAttribute('aria-label', `应用收藏壁纸：${f.title || '壁纸'}`);
+    open.appendChild(img);
+    open.addEventListener('click', () => {
       current = { source: 'faved', url: f.url, thumb: f.thumb, title: f.title, copyright: f.copyright, updatedAt: Date.now() };
       saveAndApply();
       closePanel();
     });
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'fav-del';
+    del.textContent = '×';
+    del.title = '移除';
+    del.setAttribute('aria-label', `移除收藏：${f.title || '壁纸'}`);
+    del.addEventListener('click', async e => {
+      e.stopPropagation();
+      favs = favs.filter(x => x.url !== f.url);
+      try { await store.set({ 'nw:favs': favs }); }
+      catch (err) { toast('收藏保存失败：存储空间不足'); }
+      updateFavButton();
+      renderFavGrid();
+    });
+    item.append(open, del);
     grid.appendChild(item);
   });
 }
@@ -401,10 +422,16 @@ function renderFavGrid() {
 
 async function downloadWallpaper() {
   if (!current || current.css) return toast('当前壁纸不支持下载');
-  const name = `奶蛙壁纸_${(current.title || 'wallpaper').replace(/[\\/:*?"<>|]/g, '')}_${new Date().toISOString().slice(0, 10)}.jpg`;
   try {
     const res = await fetch(current.url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const blob = await res.blob();
+    const mime = (blob.type || res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+    const mimeExt = { 'image/webp': 'webp', 'image/png': 'png', 'image/gif': 'gif', 'image/avif': 'avif', 'image/svg+xml': 'svg' }[mime];
+    let urlExt = '';
+    try { urlExt = (new URL(current.url, location.href).pathname.match(/\.(png|jpe?g|webp|gif|avif)$/i) || [])[1] || ''; } catch (e) {}
+    const ext = mimeExt || (urlExt ? urlExt.toLowerCase().replace('jpeg', 'jpg') : 'jpg');
+    const name = `奶蛙壁纸_${(current.title || 'wallpaper').replace(/[\\/:*?"<>|]/g, '')}_${new Date().toISOString().slice(0, 10)}.${ext}`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = name;
@@ -418,8 +445,29 @@ async function downloadWallpaper() {
 
 /* ---------------- 设置面板 ---------------- */
 
-function openPanel() { $('#panel').classList.add('open'); }
-function closePanel() { $('#panel').classList.remove('open'); }
+let panelReturnFocus = null;
+function openPanel() {
+  const panel = $('#panel');
+  if (panel.classList.contains('open')) return;
+  panelReturnFocus = document.activeElement;
+  panel.classList.add('open');
+  panel.removeAttribute('inert');
+  panel.setAttribute('aria-hidden', 'false');
+  $('#btn-settings').setAttribute('aria-expanded', 'true');
+  const close = $('#btn-close');
+  if (close) close.focus({ preventScroll: true });
+}
+function closePanel() {
+  const panel = $('#panel');
+  if (!panel.classList.contains('open')) return;
+  panel.classList.remove('open');
+  panel.setAttribute('inert', '');
+  panel.setAttribute('aria-hidden', 'true');
+  $('#btn-settings').setAttribute('aria-expanded', 'false');
+  const back = panelReturnFocus && document.contains(panelReturnFocus) ? panelReturnFocus : $('#btn-settings');
+  panelReturnFocus = null;
+  try { back.focus({ preventScroll: true }); } catch (e) {}
+}
 
 function renderSettingsUI() {
   document.querySelectorAll('input[name="source"]').forEach(r => { r.checked = r.value === settings.source; });
@@ -493,7 +541,8 @@ function bindSettingsEvents() {
 }
 
 async function saveSettings() {
-  await store.set({ 'nw:settings': settings });
+  try { await store.set({ 'nw:settings': settings }); return true; }
+  catch (e) { toast('设置保存失败：存储空间不足'); return false; }
 }
 
 /* ---------------- 其它交互 ---------------- */
@@ -520,9 +569,14 @@ function bindEvents() {
   bindSettingsEvents();
 
   document.addEventListener('keydown', e => {
-    const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName);
-    if (e.key === 'Escape') return closePanel();
-    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape') {
+      if ($('#panel').classList.contains('open')) closePanel();
+      return;
+    }
+    if ($('#panel').classList.contains('open')) return;
+    const target = e.target;
+    const interactive = target && target.closest && target.closest('button, a, input, select, textarea, summary, [contenteditable="true"]');
+    if (interactive || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Space') { e.preventDefault(); refresh(true); }
     else if (e.key.toLowerCase() === 'f') toggleFav();
     else if (e.key.toLowerCase() === 'd') downloadWallpaper();
@@ -545,4 +599,4 @@ function toast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-init();
+init().catch(e => console.error('init failed:', e));

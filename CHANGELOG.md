@@ -1,5 +1,14 @@
 # 变更日志 · 奶蛙壁纸 · NaiWa Wallpaper
 
+## v1.4.6（2026-12-31）· 全量审计：新标签页可访问性 / 快捷键 / 下载格式修复
+
+- **扩展 v1.7.9**：设置面板关闭时 `inert` + `aria-hidden`，Tab 不再落进屏幕外控件；打开时焦点进入关闭按钮，Esc / 关闭后焦点回到设置按钮；5 个图标按钮补齐 `aria-label` 与 `type="button"`，设置按钮维护 `aria-expanded`。
+- **快捷键修复**：全局 Space 不再 `preventDefault` 抢走按钮原生激活；面板打开或焦点位于按钮 / 链接 / 输入框时不触发换一张 / 收藏 / 下载 / 设置快捷键；空白处空格、F 收藏照旧。
+- **下载格式修复**：下载前检查 `res.ok`，按 `blob.type` / URL 后缀给出真实扩展名（内置 .webp 不再被存成 .jpg）；自定义链接只接受 `http(s)://`，CSS `url()` 对引号 / 反斜杠做转义。
+- **稳定性**：`nw:bing` 缓存写入失败不再丢弃成功抓取的列表，Bing 缩略图改用 URL `w/h` 参数且兼容绝对地址；存储配额失败时提示并继续应用当前壁纸；自动切换设置新增 30 秒定时器，新标签页长时间停留也会按时换图；并发刷新只保留最后一次的加载指示。
+- **收藏夹**：每个收藏项改为可聚焦的「应用收藏壁纸」按钮并带删除按钮可访问名称；空 `src` 占位与 `favicon` 404 清理。
+- **仓库检查**：`scripts/extension_qa.py` 新增 Playwright 交互回归（可访问名称、inert 面板、Tab 顺序、键盘开关面板、Space/F 快捷键、.webp 下载文件名），接入 `check.yml`；`scripts/site_qa.py` 内容差异改用 Pillow `ImageStat`/LUT 在 C 层统计，去掉逐像素 Python 循环；产品站 `dsList` / `wallFilters` / `dl-jump` 补 `role="group"`，`site/sw.js` 离线兜底改为合法 `Response.error()`，缓存版本 `nw-site-v1.4.6`。
+
 ## v1.4.5（2026-12-31）· 渐进首图 + 产品站离线壳 + 视觉回归与版本自动化
 
 - **扩展 v1.7.8 首图渐进加载**：新标签页先用 `thumb` 模糊铺满并立即完成切换，原图就绪后在同一背景层去掉 `.preview` 平滑变清晰（`.bg.preview::after` + `.bg::after` filter 过渡）；`applySeq` 丢弃过期的原图回调，不阻塞连续「换一张」；内置壁纸原图异常时保留缩略图不退回渐变。设置面板分类下拉 73/75/34/5 → 53/67/13/2，并由 `syncCategoryCounts()` 从 `list.json` 实时计算防止再漂移；静态版本号 1.7.6 → 1.7.8。

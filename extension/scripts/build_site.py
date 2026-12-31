@@ -62,8 +62,9 @@ newtab = re.sub(r'(<span id="ver">)[^<]*(</span>)', r'\g<1>' + version + r'\g<2>
 
 DIST.mkdir(exist_ok=True)
 zip_path = DIST / ('naiwa-wallpaper-v%s.zip' % version)
-if zip_path.exists():
-    zip_path.unlink()
+# 旧版本的安装包留在 dist/ 会让契约检查 / 发布校验拿到过期 zip；每次构建只保留当前版本。
+for old in DIST.glob('naiwa-wallpaper-v*.zip'):
+    old.unlink()
 
 # Fixed timestamp for every entry: 1980-01-01, the earliest value the ZIP
 # format allows. Chosen so the archive hash depends only on content.

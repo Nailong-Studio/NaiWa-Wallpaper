@@ -21,7 +21,7 @@ const GRADIENTS = [
 ];
 
 async function fetchBingList() {
-  let cached = await store.get('nw:bing');
+  let cached = await store.get('nw:bing').catch(() => null);
   if (cached && Date.now() - cached.ts < BING_TTL && Array.isArray(cached.list)) {
     return cached.list;
   }
@@ -31,14 +31,24 @@ async function fetchBingList() {
       if (!res.ok) continue;
       const data = await res.json();
       if (!data.images || !data.images.length) continue;
-      const list = data.images.map(im => ({
-        url: host + im.url,
-        thumb: host + im.url.replace('_1920x1080', '_640x480'),
-        title: im.title || (im.copyright || '').replace(/\s*\(.*?\)\s*$/, ''),
-        copyright: im.copyright || '',
-        date: (im.fullstartdate || '').slice(0, 8)
-      }));
-      await store.set({ 'nw:bing': { ts: Date.now(), list } });
+      const abs = u => /^https?:\/\//i.test(u) ? u : host + u;
+      const list = data.images.map(im => {
+        const url = abs(im.url);
+        let thumb = url.replace('_1920x1080', '_640x480');
+        try {
+          const tu = new URL(url);
+          tu.searchParams.set('w', '640');
+          tu.searchParams.set('h', '480');
+          thumb = tu.href;
+        } catch (e) {}
+        return {
+          url, thumb,
+          title: im.title || (im.copyright || '').replace(/\s*\(.*?\)\s*$/, ''),
+          copyright: im.copyright || '',
+          date: (im.fullstartdate || '').slice(0, 8)
+        };
+      });
+      store.set({ 'nw:bing': { ts: Date.now(), list } }).catch(() => {});
       return list;
     } catch (e) {
       // 换下一个域名重试

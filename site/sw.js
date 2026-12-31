@@ -1,4 +1,4 @@
-/* ================= 奶蛙壁纸 · 产品站 Service Worker（离线壳 nw-site-v1.4.5） =================
+/* ================= 奶蛙壁纸 · 产品站 Service Worker（离线壳 nw-site-v1.4.6） =================
  * 目标：弱网/离线时首页、下载页与已看过的壁纸仍能打开；不缓存跨域请求与 POST。
  * 策略：
  *   - 安装期预缓存：三个页面 + 核心 CSS / JS / 字体样式 / 清单 / 图标（不预缓存大图与字体）
@@ -7,7 +7,7 @@
  *   - 图片：运行时缓存（上限 80，超出淘汰最旧）
  *   - 版本常量变化时清掉旧缓存；skipWaiting + clients.claim 立即接管
  */
-const VERSION = 'nw-site-v1.4.5';
+const VERSION = 'nw-site-v1.4.6';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 const MAX_RUNTIME = 80;
@@ -105,12 +105,12 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.pathname.endsWith('/sw.js')) return;
   if (/\.(?:webp|png|jpe?g|gif|ico|svg)$/i.test(url.pathname)) {
-    event.respondWith(imageCacheFirst(req).catch(() => caches.match(req)));
+    event.respondWith(imageCacheFirst(req).catch(async () => (await caches.match(req)) || Response.error()));
     return;
   }
   if (/\.(?:css|js|json|woff2?|webmanifest)$/i.test(url.pathname)) {
     event.respondWith(staleWhileRevalidate(req));
     return;
   }
-  event.respondWith(fetch(req).catch(() => caches.match(req)));
+  event.respondWith(fetch(req).catch(async () => (await caches.match(req)) || Response.error()));
 });

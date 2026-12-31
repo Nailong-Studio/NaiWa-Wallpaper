@@ -402,7 +402,20 @@ body {
   display: none;
   place-items: center;
 }
-.fav-item:hover .fav-del { display: grid; }
+.fav-item:hover .fav-del, .fav-item:focus-within .fav-del { display: grid; }
+.fav-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.fav-open:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.fav-del { z-index: 1; }
 .fav-item.fav-item-gradient { display: grid; place-items: center; font-size: 11px; }
 
 .fav-empty { font-size: 12px; opacity: .5; padding: 8px 0; }
