@@ -20,8 +20,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Repo gate
@@ -34,7 +34,7 @@ jobs:
         run: npx --yes wrangler@4 pages project create naiwawallpaper --production-branch=main || true
 
       - name: Publish landing to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           wranglerVersion: "4.177.0"
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
