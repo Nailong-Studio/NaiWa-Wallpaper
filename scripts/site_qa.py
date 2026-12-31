@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import functools
 import http.server
 import json
@@ -234,10 +235,8 @@ def run_offline(browser, base: str) -> dict:
     except Exception as e:  # noqa: BLE001
         out["error"] = str(e)
     finally:
-        try:
+        with contextlib.suppress(Exception):
             ctx.set_offline(False)
-        except Exception:  # noqa: BLE001
-            pass
         ctx.close()
     if not out.get("controlled"):
         fail(f"offline: SW did not take control ({out.get('error', '')})")

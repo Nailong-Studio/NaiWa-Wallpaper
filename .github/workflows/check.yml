@@ -24,13 +24,15 @@ jobs:
       - name: Build extension preview page and package
         working-directory: extension
         run: python3 scripts/build_site.py
+      - name: Install visual regression deps
+        run: python3 -m pip install -r requirements-dev.txt && python3 -m playwright install --with-deps chromium
+      - name: Lint Python (Ruff)
+        run: ruff check scripts extension/scripts
       - name: Repo gate
         run: python3 scripts/check_repo.py
       - name: Extension page contract
         working-directory: extension
         run: python3 scripts/check_page_contract.py
-      - name: Install visual regression deps
-        run: python3 -m pip install -r requirements-dev.txt && python3 -m playwright install --with-deps chromium
       - name: Landing visual regression & offline shell
         run: python3 scripts/site_qa.py
       - name: Extension preview interaction QA

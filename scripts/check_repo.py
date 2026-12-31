@@ -11,6 +11,8 @@ import pathlib
 import re
 import sys
 
+from bs4 import BeautifulSoup
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -127,16 +129,46 @@ def main() -> int:
 
     banned = ("fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net", "unpkg.com")
     pages = sorted(site_dir.glob("*.html"))
+    # BeautifulSoup 解析 HTML 属性：同时覆盖单引号、srcset / data-src、poster 与页内 #锚点，
+    # 比只扫双引号 href/src 的正则更完整（而且不会把 JS 字符串里的 href= 当成链接）。
+    soups: dict[str, BeautifulSoup] = {}
     for page in pages:
         html = page.read_text(encoding="utf-8")
+        soup = soups[page.name] = BeautifulSoup(html, "html.parser")
         for b in banned:
             fail(p, b not in html, f"site/{page.name} references {b}")
-        for target in re.findall(r'(?:href|src)="([^"]+)"', html):
-            if target.startswith(("http://", "https://", "mailto:", "data:", "#", "javascript:")):
+        ids = {tag.get("id") for tag in soup.find_all(id=True)}
+        refs: list[tuple[str, str]] = []
+        for tag in soup.find_all(True):
+            for attr in ("href", "src", "poster", "data-src"):
+                val = tag.get(attr)
+                if isinstance(val, str):
+                    refs.append((attr, val))
+            for attr in ("srcset", "data-srcset"):
+                val = tag.get(attr)
+                if isinstance(val, str):
+                    refs.extend(("srcset", part.strip().split()[0]) for part in val.split(",") if part.strip())
+        for attr, target in refs:
+            if target.startswith(("http://", "https://", "mailto:", "data:", "javascript:", "tel:")):
                 continue
-            clean = target.split("#", 1)[0].split("?", 1)[0]
-            if clean:
-                fail(p, (site_dir / clean).exists(), f"site/{page.name} broken local link {target}")
+            if target.startswith("#"):
+                frag = target[1:]
+                if frag and frag not in ids:
+                    fail(p, False, f"site/{page.name} broken in-page anchor {target}")
+                continue
+            url, _, frag = target.partition("#")
+            clean = url.split("?", 1)[0]
+            if not clean:
+                continue
+            dest = site_dir / clean
+            fail(p, dest.exists(), f"site/{page.name} broken local link {target} ({attr})")
+            # 跨页 #fragment 也核对目标页 id
+            if frag and dest.is_file() and dest.suffix == ".html":
+                target_soup = soups.get(dest.name)
+                if target_soup is None:
+                    target_soup = soups[dest.name] = BeautifulSoup(dest.read_text(encoding="utf-8"), "html.parser")
+                target_ids = {tag.get("id") for tag in target_soup.find_all(id=True)}
+                fail(p, frag in target_ids, f"site/{page.name} broken cross-page anchor {target}")
 
     index = (site_dir / "index.html").read_text(encoding="utf-8")
     download = (site_dir / "download.html").read_text(encoding="utf-8")
