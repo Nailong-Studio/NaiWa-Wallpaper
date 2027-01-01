@@ -8,6 +8,7 @@
 - **稳定性**：`nw:bing` 缓存写入失败不再丢弃成功抓取的列表，Bing 缩略图改用 URL `w/h` 参数且兼容绝对地址；存储配额失败时提示并继续应用当前壁纸；自动切换设置新增 30 秒定时器，新标签页长时间停留也会按时换图；并发刷新只保留最后一次的加载指示。
 - **收藏夹**：每个收藏项改为可聚焦的「应用收藏壁纸」按钮并带删除按钮可访问名称；空 `src` 占位与 `favicon` 404 清理。
 - **开发工具链**：`check_repo.py` 的站内链接扫描从正则改为 **BeautifulSoup 4.15** 解析（同时检查单引号 / `srcset` / `data-src` / `poster` / 页内锚点 / 跨页 `#fragment`）；`requirements-dev.txt` 增加 `beautifulsoup4>=4.15.0`、`ruff>=0.17.8`；新增 `ruff.toml` 并在 `check.yml` 先装依赖再跑 Ruff（0 告警）。
+- **品牌化门面与三语 README**：新增 `readme/banner.webp`、`home.webp`、`newtab.webp`、`desktop.webp`、`demo.gif`（新标签页自动换壁纸演示）与 `logo.webp`；重写 English / 简体中文 / 日本語 README，重点前置、突出 135 张壁纸与零追踪，并修正旧 README 中 2262 件藏品的陈旧口径为 2253 件。
 - **仓库检查**：`scripts/extension_qa.py` 新增 Playwright 交互回归（可访问名称、inert 面板、Tab 顺序、键盘开关面板、Space/F 快捷键、.webp 下载文件名），接入 `check.yml`；`scripts/site_qa.py` 内容差异改用 Pillow `ImageStat`/LUT 在 C 层统计，去掉逐像素 Python 循环；产品站 `dsList` / `wallFilters` / `dl-jump` 补 `role="group"`，`site/sw.js` 离线兜底改为合法 `Response.error()`，缓存版本 `nw-site-v1.4.6`。
 
 ## v1.4.5（2026-12-31）· 渐进首图 + 产品站离线壳 + 视觉回归与版本自动化
